@@ -1,5 +1,11 @@
 # Student Scheduler Backend Context
 
+The current experimental prediction integration is documented in
+[INTEGRATION.md](INTEGRATION.md). `main.py` now has a lifespan that loads a trusted
+local model bundle and a read-only `GET /predictions/burnout?as_of=YYYY-MM-DD`
+route. The in-memory ratings and existing CSV persistence described below are
+otherwise unchanged; prediction does not restore research data or fit a model.
+
 This file documents the backend code currently attributed to the user for the Student Scheduler project.
 
 It is intentionally grounded only in the supplied backend source. It should be used as persistent context for future work so an assistant does not invent backend architecture, persistence behavior, or endpoint semantics that are not present in the current implementation.

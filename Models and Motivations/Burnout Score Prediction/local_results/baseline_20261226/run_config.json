@@ -1,0 +1,1390 @@
+{
+    "started_at_utc":  "2026-12-26T20:55:59.216122+00:00",
+    "target":  "burnout",
+    "target_horizon_days":  0,
+    "purge_days":  0,
+    "split_percentages":  {
+                              "train":  70,
+                              "validation":  15,
+                              "test":  15
+                          },
+    "code_revision":  "c06256a95fdd856ab2f3fae8b79b8860b0c0b58c",
+    "working_tree_status":  "M .gitignore\n D \"Models and Motivations/Burnout Score Prediction/01_Burnout_Feature_Design.ipynb\"\n D \"Models and Motivations/Burnout Score Prediction/02_Model_Selection.ipynb\"\n D \"Models and Motivations/Burnout Score Prediction/03_Data_Pipeline_Design.ipynb\"\n M \"Models and Motivations/Burnout Score Prediction/Models/train.py\"\n M \"Models and Motivations/Data Processing/Data/Batches/heap_batch_3.csv\"\n M \"Models and Motivations/Data Processing/Data/Batches/heap_batch_4.csv\"\n M \"Models and Motivations/Data Processing/Data/Batches/heap_batch_5.csv\"\n M \"Models and Motivations/Data Processing/Data/Batches/stack_batch_2.csv\"\n M \"Models and Motivations/Data Processing/Data/Batches/stack_batch_3.csv\"\n M \"Models and Motivations/Data Processing/Data/Batches/stack_batch_4.csv\"\n M \"Models and Motivations/Data Processing/Data/Data_FeaTuring.py\"\n M \"Models and Motivations/Data Processing/Data/Semester_HeapAndStack.py\"\n M \"Models and Motivations/SKILL.md\"\n M README.md\n?? .feature_finalize.py\n?? Legacy/\n?? \"Models and Motivations/Burnout Score Prediction/00_Scheduler_ML_Overview.ipynb\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/requirements.txt\"\n?? \"Models and Motivations/Burnout Score Prediction/baseline_initial_attempt.txt\"\n?? \"Models and Motivations/Burnout Score Prediction/baseline_initial_inputs/\"\n?? \"Models and Motivations/Burnout Score Prediction/baseline_initial_results.json\"\n?? \"Models and Motivations/Data Processing/Data/audit_feature_missingness.py\"\n?? \"Models and Motivations/Data Processing/Data/feature_missingness_audit.json\"",
+    "python":  "3.11.9",
+    "packages":  {
+                     "numpy":  "2.4.6",
+                     "pandas":  "3.0.5",
+                     "scikit-learn":  "1.9.0",
+                     "xgboost":  "3.2.0",
+                     "matplotlib":  "3.11.2"
+                 },
+    "model_parameters":  {
+                             "linear_regression":  {
+                                                       "memory":  null,
+                                                       "steps":  [
+                                                                     [
+                                                                         "scaler",
+                                                                         "StandardScaler()"
+                                                                     ],
+                                                                     [
+                                                                         "regressor",
+                                                                         "LinearRegression()"
+                                                                     ]
+                                                                 ],
+                                                       "transform_input":  null,
+                                                       "verbose":  false,
+                                                       "scaler":  "StandardScaler()",
+                                                       "regressor":  "LinearRegression()",
+                                                       "scaler__copy":  true,
+                                                       "scaler__with_mean":  true,
+                                                       "scaler__with_std":  true,
+                                                       "regressor__copy_X":  true,
+                                                       "regressor__fit_intercept":  true,
+                                                       "regressor__n_jobs":  null,
+                                                       "regressor__positive":  false,
+                                                       "regressor__tol":  1E-06
+                                                   },
+                             "random_forest":  {
+                                                   "bootstrap":  true,
+                                                   "ccp_alpha":  0.0,
+                                                   "criterion":  "squared_error",
+                                                   "max_depth":  null,
+                                                   "max_features":  1.0,
+                                                   "max_leaf_nodes":  null,
+                                                   "max_samples":  null,
+                                                   "min_impurity_decrease":  0.0,
+                                                   "min_samples_leaf":  1,
+                                                   "min_samples_split":  2,
+                                                   "min_weight_fraction_leaf":  0.0,
+                                                   "monotonic_cst":  null,
+                                                   "n_estimators":  100,
+                                                   "n_jobs":  null,
+                                                   "oob_score":  false,
+                                                   "random_state":  42,
+                                                   "verbose":  0,
+                                                   "warm_start":  false
+                                               },
+                             "xgboost":  {
+                                             "objective":  "reg:squarederror",
+                                             "base_score":  null,
+                                             "booster":  null,
+                                             "callbacks":  null,
+                                             "colsample_bylevel":  null,
+                                             "colsample_bynode":  null,
+                                             "colsample_bytree":  null,
+                                             "device":  null,
+                                             "early_stopping_rounds":  null,
+                                             "enable_categorical":  false,
+                                             "eval_metric":  null,
+                                             "feature_types":  null,
+                                             "feature_weights":  null,
+                                             "gamma":  null,
+                                             "grow_policy":  null,
+                                             "importance_type":  null,
+                                             "interaction_constraints":  null,
+                                             "learning_rate":  null,
+                                             "max_bin":  null,
+                                             "max_cat_threshold":  null,
+                                             "max_cat_to_onehot":  null,
+                                             "max_delta_step":  null,
+                                             "max_depth":  null,
+                                             "max_leaves":  null,
+                                             "min_child_weight":  null,
+                                             "missing":  "nan",
+                                             "monotone_constraints":  null,
+                                             "multi_strategy":  null,
+                                             "n_estimators":  null,
+                                             "n_jobs":  null,
+                                             "num_parallel_tree":  null,
+                                             "random_state":  42,
+                                             "reg_alpha":  null,
+                                             "reg_lambda":  null,
+                                             "sampling_method":  null,
+                                             "scale_pos_weight":  null,
+                                             "subsample":  null,
+                                             "tree_method":  null,
+                                             "validate_parameters":  null,
+                                             "verbosity":  null
+                                         }
+                         },
+    "random_seeds":  {
+                         "linear_regression":  {
+
+                                               },
+                         "random_forest":  {
+                                               "random_state":  42
+                                           },
+                         "xgboost":  {
+                                         "random_state":  42
+                                     }
+                     },
+    "preprocessing":  {
+                          "drop_missing_targets":  true,
+                          "feature_imputation":  null,
+                          "linear_scaler":  "StandardScaler fitted on training only",
+                          "shuffle":  false,
+                          "prediction_clipping":  false
+                      },
+    "code_and_input_files":  [
+                                 {
+                                     "path":  "Models and Motivations\\Burnout Score Prediction\\Models\\evaluate.py",
+                                     "sha256":  "4afa9485a59c554bd77341f5a8cf9e883af5ffb11c4167ab241b1177113e28c5"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Burnout Score Prediction\\Models\\models.py",
+                                     "sha256":  "718f8bed9a8fd99a60a0e515f33fbd44f5bce32bad9bd0f1051e6c6fb9fe0f0a"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Burnout Score Prediction\\Models\\preprocessing.py",
+                                     "sha256":  "b785012d1209df01ee13989913126276d5e95ba6ec0fe0f18b02ac098c694232"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Burnout Score Prediction\\Models\\train.py",
+                                     "sha256":  "b6a4b90d88ec54060f1b054c05dab483386f76e80c0550883ec8904fe585d154"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Data_FeaTuring.py",
+                                     "sha256":  "1b46e0beac6ecb83fa61fda0a4a29f64284cc59d51396db4dd7dda1a046c09c2"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\META_Data_Cleaning.py",
+                                     "sha256":  "21b35fb39a0b34fcc4182fc11a3a02d56d67f43985ccad037244f13ac12f111f"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Semester_HeapAndStack.py",
+                                     "sha256":  "066e772386395e600557a0b09d85820553601ec333e1a1b2865212cbfd76cd95"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_1.csv",
+                                     "sha256":  "c57714354b72f9abdfa81eb279afaad0b02a304f9feab407f7542c99784ce195"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_2.csv",
+                                     "sha256":  "213bddc37db5aa227d270aaa4605172baa694d75a8107a611c932ce130cc93ee"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_3.csv",
+                                     "sha256":  "35fdda023b5f7bc83eb613aecd92f5cf15d95e27e48d512f78a4d46e428a511e"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_4.csv",
+                                     "sha256":  "8d65b8ed760913c4d283b6b3870ff2ed675be55209010624e908cd3ce0c4a6f7"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_5.csv",
+                                     "sha256":  "6c7f8ae2107f7b533caf5ea4a9686a9561cde806eb2dcfd70124b806abe9dd89"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\stack_batch_1.csv",
+                                     "sha256":  "213bddc37db5aa227d270aaa4605172baa694d75a8107a611c932ce130cc93ee"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\stack_batch_2.csv",
+                                     "sha256":  "65c67da692e02a205098942101237918c5a69bb6bbac3f170d076231fb84756f"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\stack_batch_3.csv",
+                                     "sha256":  "b6b20931b78b9447be64bdf0414fbc4ae230037f3a5d4e51a378b1fb6cf27bff"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\stack_batch_4.csv",
+                                     "sha256":  "9a9061666eb4d14ff99d21cfabbf22ba501ca965211f5fb2989157b716019ff7"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\fall_2023_ratings.csv",
+                                     "sha256":  "d86f6f4f3511a2436107be1c5093576cadb5a9ff78f38d89de39806ef0833c76"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\fall_2023_tasks.csv",
+                                     "sha256":  "23d991cb3461641d9e44561475d932ca04bc74020604578cf741feb07e50e784"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\fall_2024_ratings.csv",
+                                     "sha256":  "ef62dc6bd678452a7312f19121e4420ad0e63d4ac1ee760286293db3dd6b00ce"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\fall_2024_tasks.csv",
+                                     "sha256":  "c1976b19534636d2d69903cbedd95aa2a532f9bab6d130a2252757788022b65f"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\winter_2024_ratings.csv",
+                                     "sha256":  "159054a2a1d85f419a138fcc48da48d4540021df697403629dcf5ec026002f72"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\winter_2024_tasks.csv",
+                                     "sha256":  "2a9ca69c45dead532c2003209656c5f2322176777aa7d479ce77a48a99287436"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\winter_2025_ratings.csv",
+                                     "sha256":  "e668d2ecc908e6ec0ca2edac975d7b4afb30f7bfcfb052c77ef640dd1a5d6c92"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\winter_2025_tasks.csv",
+                                     "sha256":  "ac4d2f90638a2a10dfd27adede07f39e62171dc9a607868057e2982b3a4d47ed"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\winter_2026_ratings.csv",
+                                     "sha256":  "70f90718ff943e3bd2f22daf7f8b9d1d35e933c497c04e33ef4b5ad53404a38f"
+                                 },
+                                 {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\winter_2026_tasks.csv",
+                                     "sha256":  "d8cc8045bef6827be690a8b8dc9f54fba9a863735dc1a465ca472a800de31747"
+                                 }
+                             ],
+    "limitations":  [
+                        "Same-row burnout target, not next-day forecasting.",
+                        "burnout_wma_3 and burnout_wma_7 contain the same-day target (target contamination).",
+                        "Upstream burnout labels are forward-filled; inter-semester labels are synthetic zeros.",
+                        "Nonmissing source ratings have unknown observed/synthetic provenance.",
+                        "Whole-semester course counts and reconstructed schedules have unverified as-of availability.",
+                        "Overlapping batches and different validation dates do not provide independent trials.",
+                        "Per-batch chronological 70/15/15 split; no purge or global holdout enforcement.",
+                        "Prior-calendar-day processed-label persistence is diagnostic, not observed next-day skill."
+                    ],
+    "source_inventory":  {
+                             "ratings":  [
+                                             {
+                                                 "file":  "fall_2023_ratings.csv",
+                                                 "rows":  108,
+                                                 "missing_by_column":  {
+                                                                           "date":  0,
+                                                                           "stress":  28,
+                                                                           "energy":  28,
+                                                                           "mood":  28,
+                                                                           "burnout":  28,
+                                                                           "sleep":  28,
+                                                                           "time_spent":  28,
+                                                                           "break_day":  28
+                                                                       },
+                                                 "provenance":  "unknown; nonmissing does not establish observed origin"
+                                             },
+                                             {
+                                                 "file":  "fall_2024_ratings.csv",
+                                                 "rows":  108,
+                                                 "missing_by_column":  {
+                                                                           "date":  0,
+                                                                           "stress":  18,
+                                                                           "energy":  18,
+                                                                           "mood":  18,
+                                                                           "burnout":  18,
+                                                                           "sleep":  18,
+                                                                           "time_spent":  18,
+                                                                           "break_day":  18
+                                                                       },
+                                                 "provenance":  "unknown; nonmissing does not establish observed origin"
+                                             },
+                                             {
+                                                 "file":  "winter_2024_ratings.csv",
+                                                 "rows":  106,
+                                                 "missing_by_column":  {
+                                                                           "date":  0,
+                                                                           "stress":  24,
+                                                                           "energy":  24,
+                                                                           "mood":  24,
+                                                                           "burnout":  24,
+                                                                           "sleep":  24,
+                                                                           "time_spent":  24,
+                                                                           "break_day":  24
+                                                                       },
+                                                 "provenance":  "unknown; nonmissing does not establish observed origin"
+                                             },
+                                             {
+                                                 "file":  "winter_2025_ratings.csv",
+                                                 "rows":  110,
+                                                 "missing_by_column":  {
+                                                                           "date":  0,
+                                                                           "stress":  18,
+                                                                           "energy":  18,
+                                                                           "mood":  18,
+                                                                           "burnout":  18,
+                                                                           "sleep":  18,
+                                                                           "time_spent":  18,
+                                                                           "break_day":  18
+                                                                       },
+                                                 "provenance":  "unknown; nonmissing does not establish observed origin"
+                                             },
+                                             {
+                                                 "file":  "winter_2026_ratings.csv",
+                                                 "rows":  110,
+                                                 "missing_by_column":  {
+                                                                           "date":  0,
+                                                                           "stress":  8,
+                                                                           "energy":  8,
+                                                                           "mood":  8,
+                                                                           "burnout":  8,
+                                                                           "sleep":  8,
+                                                                           "time_spent":  8,
+                                                                           "break_day":  8
+                                                                       },
+                                                 "provenance":  "unknown; nonmissing does not establish observed origin"
+                                             }
+                                         ],
+                             "task_note_evidence":  [
+                                                        {
+                                                            "file":  "fall_2023_tasks.csv",
+                                                            "rows":  76,
+                                                            "synthetic_note_rows":  0,
+                                                            "reconstructed_or_estimated_note_rows":  31
+                                                        },
+                                                        {
+                                                            "file":  "fall_2024_tasks.csv",
+                                                            "rows":  58,
+                                                            "synthetic_note_rows":  3,
+                                                            "reconstructed_or_estimated_note_rows":  38
+                                                        },
+                                                        {
+                                                            "file":  "winter_2024_tasks.csv",
+                                                            "rows":  63,
+                                                            "synthetic_note_rows":  0,
+                                                            "reconstructed_or_estimated_note_rows":  20
+                                                        },
+                                                        {
+                                                            "file":  "winter_2025_tasks.csv",
+                                                            "rows":  71,
+                                                            "synthetic_note_rows":  3,
+                                                            "reconstructed_or_estimated_note_rows":  44
+                                                        },
+                                                        {
+                                                            "file":  "winter_2026_tasks.csv",
+                                                            "rows":  42,
+                                                            "synthetic_note_rows":  0,
+                                                            "reconstructed_or_estimated_note_rows":  38
+                                                        }
+                                                    ]
+                         },
+    "batches":  [
+                    {
+                        "batch":  "heap_1",
+                        "file":  {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_1.csv",
+                                     "sha256":  "c57714354b72f9abdfa81eb279afaad0b02a304f9feab407f7542c99784ce195"
+                                 },
+                        "feature_names":  [
+                                              "stress_wma_3",
+                                              "stress_wma_7",
+                                              "energy_wma_3",
+                                              "energy_wma_7",
+                                              "mood_wma_3",
+                                              "mood_wma_7",
+                                              "burnout_wma_3",
+                                              "burnout_wma_7",
+                                              "sleep_wma_3",
+                                              "sleep_wma_7",
+                                              "time_spent_wma_3",
+                                              "time_spent_wma_7",
+                                              "days_until_next_exam",
+                                              "tasks_in3",
+                                              "tasks_in7",
+                                              "exams_in3",
+                                              "exams_in7",
+                                              "priority_sum7",
+                                              "avgppt7",
+                                              "max_priority7",
+                                              "course_count",
+                                              "course_count7",
+                                              "course_priority_load7"
+                                          ],
+                        "feature_dtypes":  {
+                                               "stress_wma_3":  "float64",
+                                               "stress_wma_7":  "float64",
+                                               "energy_wma_3":  "float64",
+                                               "energy_wma_7":  "float64",
+                                               "mood_wma_3":  "float64",
+                                               "mood_wma_7":  "float64",
+                                               "burnout_wma_3":  "float64",
+                                               "burnout_wma_7":  "float64",
+                                               "sleep_wma_3":  "float64",
+                                               "sleep_wma_7":  "float64",
+                                               "time_spent_wma_3":  "float64",
+                                               "time_spent_wma_7":  "float64",
+                                               "days_until_next_exam":  "int64",
+                                               "tasks_in3":  "int64",
+                                               "tasks_in7":  "int64",
+                                               "exams_in3":  "int64",
+                                               "exams_in7":  "int64",
+                                               "priority_sum7":  "int64",
+                                               "avgppt7":  "float64",
+                                               "max_priority7":  "int64",
+                                               "course_count":  "int64",
+                                               "course_count7":  "int64",
+                                               "course_priority_load7":  "float64"
+                                           },
+                        "target_rows_dropped":  0,
+                        "duplicate_dates":  0,
+                        "splits":  {
+                                       "train":  {
+                                                     "samples":  75,
+                                                     "start":  "2023-09-05T00:00:00",
+                                                     "end":  "2023-11-18T00:00:00"
+                                                 },
+                                       "validation":  {
+                                                          "samples":  16,
+                                                          "start":  "2023-11-19T00:00:00",
+                                                          "end":  "2023-12-04T00:00:00"
+                                                      },
+                                       "test":  {
+                                                    "samples":  17,
+                                                    "start":  "2023-12-05T00:00:00",
+                                                    "end":  "2023-12-21T00:00:00"
+                                                }
+                                   },
+                        "warnings_by_model":  {
+                                                  "linear_regression":  [
+
+                                                                        ],
+                                                  "random_forest":  [
+
+                                                                    ],
+                                                  "xgboost":  [
+
+                                                              ]
+                                              }
+                    },
+                    {
+                        "batch":  "heap_2",
+                        "file":  {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_2.csv",
+                                     "sha256":  "213bddc37db5aa227d270aaa4605172baa694d75a8107a611c932ce130cc93ee"
+                                 },
+                        "feature_names":  [
+                                              "stress_wma_3",
+                                              "stress_wma_7",
+                                              "energy_wma_3",
+                                              "energy_wma_7",
+                                              "mood_wma_3",
+                                              "mood_wma_7",
+                                              "burnout_wma_3",
+                                              "burnout_wma_7",
+                                              "sleep_wma_3",
+                                              "sleep_wma_7",
+                                              "time_spent_wma_3",
+                                              "time_spent_wma_7",
+                                              "days_until_next_exam",
+                                              "tasks_in3",
+                                              "tasks_in7",
+                                              "exams_in3",
+                                              "exams_in7",
+                                              "priority_sum7",
+                                              "avgppt7",
+                                              "max_priority7",
+                                              "course_count",
+                                              "course_count7",
+                                              "course_priority_load7"
+                                          ],
+                        "feature_dtypes":  {
+                                               "stress_wma_3":  "float64",
+                                               "stress_wma_7":  "float64",
+                                               "energy_wma_3":  "float64",
+                                               "energy_wma_7":  "float64",
+                                               "mood_wma_3":  "float64",
+                                               "mood_wma_7":  "float64",
+                                               "burnout_wma_3":  "float64",
+                                               "burnout_wma_7":  "float64",
+                                               "sleep_wma_3":  "float64",
+                                               "sleep_wma_7":  "float64",
+                                               "time_spent_wma_3":  "float64",
+                                               "time_spent_wma_7":  "float64",
+                                               "days_until_next_exam":  "int64",
+                                               "tasks_in3":  "int64",
+                                               "tasks_in7":  "int64",
+                                               "exams_in3":  "int64",
+                                               "exams_in7":  "int64",
+                                               "priority_sum7":  "int64",
+                                               "avgppt7":  "float64",
+                                               "max_priority7":  "int64",
+                                               "course_count":  "int64",
+                                               "course_count7":  "int64",
+                                               "course_priority_load7":  "float64"
+                                           },
+                        "target_rows_dropped":  0,
+                        "duplicate_dates":  0,
+                        "splits":  {
+                                       "train":  {
+                                                     "samples":  161,
+                                                     "start":  "2023-09-05T00:00:00",
+                                                     "end":  "2024-02-12T00:00:00"
+                                                 },
+                                       "validation":  {
+                                                          "samples":  34,
+                                                          "start":  "2024-02-13T00:00:00",
+                                                          "end":  "2024-03-17T00:00:00"
+                                                      },
+                                       "test":  {
+                                                    "samples":  36,
+                                                    "start":  "2024-03-18T00:00:00",
+                                                    "end":  "2024-04-22T00:00:00"
+                                                }
+                                   },
+                        "warnings_by_model":  {
+                                                  "linear_regression":  [
+
+                                                                        ],
+                                                  "random_forest":  [
+
+                                                                    ],
+                                                  "xgboost":  [
+
+                                                              ]
+                                              }
+                    },
+                    {
+                        "batch":  "heap_3",
+                        "file":  {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_3.csv",
+                                     "sha256":  "35fdda023b5f7bc83eb613aecd92f5cf15d95e27e48d512f78a4d46e428a511e"
+                                 },
+                        "feature_names":  [
+                                              "stress_wma_3",
+                                              "stress_wma_7",
+                                              "energy_wma_3",
+                                              "energy_wma_7",
+                                              "mood_wma_3",
+                                              "mood_wma_7",
+                                              "burnout_wma_3",
+                                              "burnout_wma_7",
+                                              "sleep_wma_3",
+                                              "sleep_wma_7",
+                                              "time_spent_wma_3",
+                                              "time_spent_wma_7",
+                                              "days_until_next_exam",
+                                              "tasks_in3",
+                                              "tasks_in7",
+                                              "exams_in3",
+                                              "exams_in7",
+                                              "priority_sum7",
+                                              "avgppt7",
+                                              "max_priority7",
+                                              "course_count",
+                                              "course_count7",
+                                              "course_priority_load7"
+                                          ],
+                        "feature_dtypes":  {
+                                               "stress_wma_3":  "float64",
+                                               "stress_wma_7":  "float64",
+                                               "energy_wma_3":  "float64",
+                                               "energy_wma_7":  "float64",
+                                               "mood_wma_3":  "float64",
+                                               "mood_wma_7":  "float64",
+                                               "burnout_wma_3":  "float64",
+                                               "burnout_wma_7":  "float64",
+                                               "sleep_wma_3":  "float64",
+                                               "sleep_wma_7":  "float64",
+                                               "time_spent_wma_3":  "float64",
+                                               "time_spent_wma_7":  "float64",
+                                               "days_until_next_exam":  "int64",
+                                               "tasks_in3":  "int64",
+                                               "tasks_in7":  "int64",
+                                               "exams_in3":  "int64",
+                                               "exams_in7":  "int64",
+                                               "priority_sum7":  "int64",
+                                               "avgppt7":  "float64",
+                                               "max_priority7":  "int64",
+                                               "course_count":  "int64",
+                                               "course_count7":  "int64",
+                                               "course_priority_load7":  "float64"
+                                           },
+                        "target_rows_dropped":  0,
+                        "duplicate_dates":  0,
+                        "splits":  {
+                                       "train":  {
+                                                     "samples":  330,
+                                                     "start":  "2023-09-05T00:00:00",
+                                                     "end":  "2024-07-30T00:00:00"
+                                                 },
+                                       "validation":  {
+                                                          "samples":  70,
+                                                          "start":  "2024-07-31T00:00:00",
+                                                          "end":  "2024-10-08T00:00:00"
+                                                      },
+                                       "test":  {
+                                                    "samples":  72,
+                                                    "start":  "2024-10-09T00:00:00",
+                                                    "end":  "2024-12-19T00:00:00"
+                                                }
+                                   },
+                        "warnings_by_model":  {
+                                                  "linear_regression":  [
+
+                                                                        ],
+                                                  "random_forest":  [
+
+                                                                    ],
+                                                  "xgboost":  [
+
+                                                              ]
+                                              }
+                    },
+                    {
+                        "batch":  "heap_4",
+                        "file":  {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_4.csv",
+                                     "sha256":  "8d65b8ed760913c4d283b6b3870ff2ed675be55209010624e908cd3ce0c4a6f7"
+                                 },
+                        "feature_names":  [
+                                              "stress_wma_3",
+                                              "stress_wma_7",
+                                              "energy_wma_3",
+                                              "energy_wma_7",
+                                              "mood_wma_3",
+                                              "mood_wma_7",
+                                              "burnout_wma_3",
+                                              "burnout_wma_7",
+                                              "sleep_wma_3",
+                                              "sleep_wma_7",
+                                              "time_spent_wma_3",
+                                              "time_spent_wma_7",
+                                              "days_until_next_exam",
+                                              "tasks_in3",
+                                              "tasks_in7",
+                                              "exams_in3",
+                                              "exams_in7",
+                                              "priority_sum7",
+                                              "avgppt7",
+                                              "max_priority7",
+                                              "course_count",
+                                              "course_count7",
+                                              "course_priority_load7"
+                                          ],
+                        "feature_dtypes":  {
+                                               "stress_wma_3":  "float64",
+                                               "stress_wma_7":  "float64",
+                                               "energy_wma_3":  "float64",
+                                               "energy_wma_7":  "float64",
+                                               "mood_wma_3":  "float64",
+                                               "mood_wma_7":  "float64",
+                                               "burnout_wma_3":  "float64",
+                                               "burnout_wma_7":  "float64",
+                                               "sleep_wma_3":  "float64",
+                                               "sleep_wma_7":  "float64",
+                                               "time_spent_wma_3":  "float64",
+                                               "time_spent_wma_7":  "float64",
+                                               "days_until_next_exam":  "int64",
+                                               "tasks_in3":  "int64",
+                                               "tasks_in7":  "int64",
+                                               "exams_in3":  "int64",
+                                               "exams_in7":  "int64",
+                                               "priority_sum7":  "int64",
+                                               "avgppt7":  "float64",
+                                               "max_priority7":  "int64",
+                                               "course_count":  "int64",
+                                               "course_count7":  "int64",
+                                               "course_priority_load7":  "float64"
+                                           },
+                        "target_rows_dropped":  0,
+                        "duplicate_dates":  0,
+                        "splits":  {
+                                       "train":  {
+                                                     "samples":  419,
+                                                     "start":  "2023-09-05T00:00:00",
+                                                     "end":  "2024-10-27T00:00:00"
+                                                 },
+                                       "validation":  {
+                                                          "samples":  89,
+                                                          "start":  "2024-10-28T00:00:00",
+                                                          "end":  "2025-01-24T00:00:00"
+                                                      },
+                                       "test":  {
+                                                    "samples":  91,
+                                                    "start":  "2025-01-25T00:00:00",
+                                                    "end":  "2025-04-25T00:00:00"
+                                                }
+                                   },
+                        "warnings_by_model":  {
+                                                  "linear_regression":  [
+
+                                                                        ],
+                                                  "random_forest":  [
+
+                                                                    ],
+                                                  "xgboost":  [
+
+                                                              ]
+                                              }
+                    },
+                    {
+                        "batch":  "heap_5",
+                        "file":  {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\heap_batch_5.csv",
+                                     "sha256":  "6c7f8ae2107f7b533caf5ea4a9686a9561cde806eb2dcfd70124b806abe9dd89"
+                                 },
+                        "feature_names":  [
+                                              "stress_wma_3",
+                                              "stress_wma_7",
+                                              "energy_wma_3",
+                                              "energy_wma_7",
+                                              "mood_wma_3",
+                                              "mood_wma_7",
+                                              "burnout_wma_3",
+                                              "burnout_wma_7",
+                                              "sleep_wma_3",
+                                              "sleep_wma_7",
+                                              "time_spent_wma_3",
+                                              "time_spent_wma_7",
+                                              "days_until_next_exam",
+                                              "tasks_in3",
+                                              "tasks_in7",
+                                              "exams_in3",
+                                              "exams_in7",
+                                              "priority_sum7",
+                                              "avgppt7",
+                                              "max_priority7",
+                                              "course_count",
+                                              "course_count7",
+                                              "course_priority_load7"
+                                          ],
+                        "feature_dtypes":  {
+                                               "stress_wma_3":  "float64",
+                                               "stress_wma_7":  "float64",
+                                               "energy_wma_3":  "float64",
+                                               "energy_wma_7":  "float64",
+                                               "mood_wma_3":  "float64",
+                                               "mood_wma_7":  "float64",
+                                               "burnout_wma_3":  "float64",
+                                               "burnout_wma_7":  "float64",
+                                               "sleep_wma_3":  "float64",
+                                               "sleep_wma_7":  "float64",
+                                               "time_spent_wma_3":  "float64",
+                                               "time_spent_wma_7":  "float64",
+                                               "days_until_next_exam":  "int64",
+                                               "tasks_in3":  "int64",
+                                               "tasks_in7":  "int64",
+                                               "exams_in3":  "int64",
+                                               "exams_in7":  "int64",
+                                               "priority_sum7":  "int64",
+                                               "avgppt7":  "float64",
+                                               "max_priority7":  "int64",
+                                               "course_count":  "int64",
+                                               "course_count7":  "int64",
+                                               "course_priority_load7":  "float64"
+                                           },
+                        "target_rows_dropped":  0,
+                        "duplicate_dates":  0,
+                        "splits":  {
+                                       "train":  {
+                                                     "samples":  674,
+                                                     "start":  "2023-09-05T00:00:00",
+                                                     "end":  "2025-07-09T00:00:00"
+                                                 },
+                                       "validation":  {
+                                                          "samples":  144,
+                                                          "start":  "2025-07-10T00:00:00",
+                                                          "end":  "2025-11-30T00:00:00"
+                                                      },
+                                       "test":  {
+                                                    "samples":  145,
+                                                    "start":  "2025-12-01T00:00:00",
+                                                    "end":  "2026-04-24T00:00:00"
+                                                }
+                                   },
+                        "warnings_by_model":  {
+                                                  "linear_regression":  [
+
+                                                                        ],
+                                                  "random_forest":  [
+
+                                                                    ],
+                                                  "xgboost":  [
+
+                                                              ]
+                                              }
+                    },
+                    {
+                        "batch":  "stack_1",
+                        "file":  {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\stack_batch_1.csv",
+                                     "sha256":  "213bddc37db5aa227d270aaa4605172baa694d75a8107a611c932ce130cc93ee"
+                                 },
+                        "feature_names":  [
+                                              "stress_wma_3",
+                                              "stress_wma_7",
+                                              "energy_wma_3",
+                                              "energy_wma_7",
+                                              "mood_wma_3",
+                                              "mood_wma_7",
+                                              "burnout_wma_3",
+                                              "burnout_wma_7",
+                                              "sleep_wma_3",
+                                              "sleep_wma_7",
+                                              "time_spent_wma_3",
+                                              "time_spent_wma_7",
+                                              "days_until_next_exam",
+                                              "tasks_in3",
+                                              "tasks_in7",
+                                              "exams_in3",
+                                              "exams_in7",
+                                              "priority_sum7",
+                                              "avgppt7",
+                                              "max_priority7",
+                                              "course_count",
+                                              "course_count7",
+                                              "course_priority_load7"
+                                          ],
+                        "feature_dtypes":  {
+                                               "stress_wma_3":  "float64",
+                                               "stress_wma_7":  "float64",
+                                               "energy_wma_3":  "float64",
+                                               "energy_wma_7":  "float64",
+                                               "mood_wma_3":  "float64",
+                                               "mood_wma_7":  "float64",
+                                               "burnout_wma_3":  "float64",
+                                               "burnout_wma_7":  "float64",
+                                               "sleep_wma_3":  "float64",
+                                               "sleep_wma_7":  "float64",
+                                               "time_spent_wma_3":  "float64",
+                                               "time_spent_wma_7":  "float64",
+                                               "days_until_next_exam":  "int64",
+                                               "tasks_in3":  "int64",
+                                               "tasks_in7":  "int64",
+                                               "exams_in3":  "int64",
+                                               "exams_in7":  "int64",
+                                               "priority_sum7":  "int64",
+                                               "avgppt7":  "float64",
+                                               "max_priority7":  "int64",
+                                               "course_count":  "int64",
+                                               "course_count7":  "int64",
+                                               "course_priority_load7":  "float64"
+                                           },
+                        "target_rows_dropped":  0,
+                        "duplicate_dates":  0,
+                        "splits":  {
+                                       "train":  {
+                                                     "samples":  161,
+                                                     "start":  "2023-09-05T00:00:00",
+                                                     "end":  "2024-02-12T00:00:00"
+                                                 },
+                                       "validation":  {
+                                                          "samples":  34,
+                                                          "start":  "2024-02-13T00:00:00",
+                                                          "end":  "2024-03-17T00:00:00"
+                                                      },
+                                       "test":  {
+                                                    "samples":  36,
+                                                    "start":  "2024-03-18T00:00:00",
+                                                    "end":  "2024-04-22T00:00:00"
+                                                }
+                                   },
+                        "warnings_by_model":  {
+                                                  "linear_regression":  [
+
+                                                                        ],
+                                                  "random_forest":  [
+
+                                                                    ],
+                                                  "xgboost":  [
+
+                                                              ]
+                                              }
+                    },
+                    {
+                        "batch":  "stack_2",
+                        "file":  {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\stack_batch_2.csv",
+                                     "sha256":  "65c67da692e02a205098942101237918c5a69bb6bbac3f170d076231fb84756f"
+                                 },
+                        "feature_names":  [
+                                              "stress_wma_3",
+                                              "stress_wma_7",
+                                              "energy_wma_3",
+                                              "energy_wma_7",
+                                              "mood_wma_3",
+                                              "mood_wma_7",
+                                              "burnout_wma_3",
+                                              "burnout_wma_7",
+                                              "sleep_wma_3",
+                                              "sleep_wma_7",
+                                              "time_spent_wma_3",
+                                              "time_spent_wma_7",
+                                              "days_until_next_exam",
+                                              "tasks_in3",
+                                              "tasks_in7",
+                                              "exams_in3",
+                                              "exams_in7",
+                                              "priority_sum7",
+                                              "avgppt7",
+                                              "max_priority7",
+                                              "course_count",
+                                              "course_count7",
+                                              "course_priority_load7"
+                                          ],
+                        "feature_dtypes":  {
+                                               "stress_wma_3":  "float64",
+                                               "stress_wma_7":  "float64",
+                                               "energy_wma_3":  "float64",
+                                               "energy_wma_7":  "float64",
+                                               "mood_wma_3":  "float64",
+                                               "mood_wma_7":  "float64",
+                                               "burnout_wma_3":  "float64",
+                                               "burnout_wma_7":  "float64",
+                                               "sleep_wma_3":  "float64",
+                                               "sleep_wma_7":  "float64",
+                                               "time_spent_wma_3":  "float64",
+                                               "time_spent_wma_7":  "float64",
+                                               "days_until_next_exam":  "int64",
+                                               "tasks_in3":  "int64",
+                                               "tasks_in7":  "int64",
+                                               "exams_in3":  "int64",
+                                               "exams_in7":  "int64",
+                                               "priority_sum7":  "int64",
+                                               "avgppt7":  "float64",
+                                               "max_priority7":  "int64",
+                                               "course_count":  "int64",
+                                               "course_count7":  "int64",
+                                               "course_priority_load7":  "float64"
+                                           },
+                        "target_rows_dropped":  0,
+                        "duplicate_dates":  0,
+                        "splits":  {
+                                       "train":  {
+                                                     "samples":  242,
+                                                     "start":  "2024-01-08T00:00:00",
+                                                     "end":  "2024-09-05T00:00:00"
+                                                 },
+                                       "validation":  {
+                                                          "samples":  52,
+                                                          "start":  "2024-09-06T00:00:00",
+                                                          "end":  "2024-10-27T00:00:00"
+                                                      },
+                                       "test":  {
+                                                    "samples":  53,
+                                                    "start":  "2024-10-28T00:00:00",
+                                                    "end":  "2024-12-19T00:00:00"
+                                                }
+                                   },
+                        "warnings_by_model":  {
+                                                  "linear_regression":  [
+
+                                                                        ],
+                                                  "random_forest":  [
+
+                                                                    ],
+                                                  "xgboost":  [
+
+                                                              ]
+                                              }
+                    },
+                    {
+                        "batch":  "stack_3",
+                        "file":  {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\stack_batch_3.csv",
+                                     "sha256":  "b6b20931b78b9447be64bdf0414fbc4ae230037f3a5d4e51a378b1fb6cf27bff"
+                                 },
+                        "feature_names":  [
+                                              "stress_wma_3",
+                                              "stress_wma_7",
+                                              "energy_wma_3",
+                                              "energy_wma_7",
+                                              "mood_wma_3",
+                                              "mood_wma_7",
+                                              "burnout_wma_3",
+                                              "burnout_wma_7",
+                                              "sleep_wma_3",
+                                              "sleep_wma_7",
+                                              "time_spent_wma_3",
+                                              "time_spent_wma_7",
+                                              "days_until_next_exam",
+                                              "tasks_in3",
+                                              "tasks_in7",
+                                              "exams_in3",
+                                              "exams_in7",
+                                              "priority_sum7",
+                                              "avgppt7",
+                                              "max_priority7",
+                                              "course_count",
+                                              "course_count7",
+                                              "course_priority_load7"
+                                          ],
+                        "feature_dtypes":  {
+                                               "stress_wma_3":  "float64",
+                                               "stress_wma_7":  "float64",
+                                               "energy_wma_3":  "float64",
+                                               "energy_wma_7":  "float64",
+                                               "mood_wma_3":  "float64",
+                                               "mood_wma_7":  "float64",
+                                               "burnout_wma_3":  "float64",
+                                               "burnout_wma_7":  "float64",
+                                               "sleep_wma_3":  "float64",
+                                               "sleep_wma_7":  "float64",
+                                               "time_spent_wma_3":  "float64",
+                                               "time_spent_wma_7":  "float64",
+                                               "days_until_next_exam":  "int64",
+                                               "tasks_in3":  "int64",
+                                               "tasks_in7":  "int64",
+                                               "exams_in3":  "int64",
+                                               "exams_in7":  "int64",
+                                               "priority_sum7":  "int64",
+                                               "avgppt7":  "float64",
+                                               "max_priority7":  "int64",
+                                               "course_count":  "int64",
+                                               "course_count7":  "int64",
+                                               "course_priority_load7":  "float64"
+                                           },
+                        "target_rows_dropped":  0,
+                        "duplicate_dates":  0,
+                        "splits":  {
+                                       "train":  {
+                                                     "samples":  164,
+                                                     "start":  "2024-09-03T00:00:00",
+                                                     "end":  "2025-02-13T00:00:00"
+                                                 },
+                                       "validation":  {
+                                                          "samples":  35,
+                                                          "start":  "2025-02-14T00:00:00",
+                                                          "end":  "2025-03-20T00:00:00"
+                                                      },
+                                       "test":  {
+                                                    "samples":  36,
+                                                    "start":  "2025-03-21T00:00:00",
+                                                    "end":  "2025-04-25T00:00:00"
+                                                }
+                                   },
+                        "warnings_by_model":  {
+                                                  "linear_regression":  [
+
+                                                                        ],
+                                                  "random_forest":  [
+
+                                                                    ],
+                                                  "xgboost":  [
+
+                                                              ]
+                                              }
+                    },
+                    {
+                        "batch":  "stack_4",
+                        "file":  {
+                                     "path":  "Models and Motivations\\Data Processing\\Data\\Batches\\stack_batch_4.csv",
+                                     "sha256":  "9a9061666eb4d14ff99d21cfabbf22ba501ca965211f5fb2989157b716019ff7"
+                                 },
+                        "feature_names":  [
+                                              "stress_wma_3",
+                                              "stress_wma_7",
+                                              "energy_wma_3",
+                                              "energy_wma_7",
+                                              "mood_wma_3",
+                                              "mood_wma_7",
+                                              "burnout_wma_3",
+                                              "burnout_wma_7",
+                                              "sleep_wma_3",
+                                              "sleep_wma_7",
+                                              "time_spent_wma_3",
+                                              "time_spent_wma_7",
+                                              "days_until_next_exam",
+                                              "tasks_in3",
+                                              "tasks_in7",
+                                              "exams_in3",
+                                              "exams_in7",
+                                              "priority_sum7",
+                                              "avgppt7",
+                                              "max_priority7",
+                                              "course_count",
+                                              "course_count7",
+                                              "course_priority_load7"
+                                          ],
+                        "feature_dtypes":  {
+                                               "stress_wma_3":  "float64",
+                                               "stress_wma_7":  "float64",
+                                               "energy_wma_3":  "float64",
+                                               "energy_wma_7":  "float64",
+                                               "mood_wma_3":  "float64",
+                                               "mood_wma_7":  "float64",
+                                               "burnout_wma_3":  "float64",
+                                               "burnout_wma_7":  "float64",
+                                               "sleep_wma_3":  "float64",
+                                               "sleep_wma_7":  "float64",
+                                               "time_spent_wma_3":  "float64",
+                                               "time_spent_wma_7":  "float64",
+                                               "days_until_next_exam":  "int64",
+                                               "tasks_in3":  "int64",
+                                               "tasks_in7":  "int64",
+                                               "exams_in3":  "int64",
+                                               "exams_in7":  "int64",
+                                               "priority_sum7":  "int64",
+                                               "avgppt7":  "float64",
+                                               "max_priority7":  "int64",
+                                               "course_count":  "int64",
+                                               "course_count7":  "int64",
+                                               "course_priority_load7":  "float64"
+                                           },
+                        "target_rows_dropped":  0,
+                        "duplicate_dates":  0,
+                        "splits":  {
+                                       "train":  {
+                                                     "samples":  331,
+                                                     "start":  "2025-01-06T00:00:00",
+                                                     "end":  "2025-12-02T00:00:00"
+                                                 },
+                                       "validation":  {
+                                                          "samples":  71,
+                                                          "start":  "2025-12-03T00:00:00",
+                                                          "end":  "2026-02-11T00:00:00"
+                                                      },
+                                       "test":  {
+                                                    "samples":  72,
+                                                    "start":  "2026-02-12T00:00:00",
+                                                    "end":  "2026-04-24T00:00:00"
+                                                }
+                                   },
+                        "warnings_by_model":  {
+                                                  "linear_regression":  [
+
+                                                                        ],
+                                                  "random_forest":  [
+
+                                                                    ],
+                                                  "xgboost":  [
+
+                                                              ]
+                                              }
+                    }
+                ],
+    "test_policy":  "Only test split dates/counts and file hashes recorded; no test X/y prepared or scored.",
+    "execution_changes":  [
+                              "Removed external tracking imports, initialization, logging and CLI/environment configuration.",
+                              "Added local CSV/JSON exports, validation predictions, warning/error capture and date-only overlap audit.",
+                              "Reused split_batch_by_date and get_xy on training/validation only, without converting test X/y.",
+                              "Added prior-calendar-day processed-label diagnostic; no target, feature, split or model changes.",
+                              "Installed matplotlib for reporting; initial sandbox Python launch failed, existing interpreter worked outside sandbox.",
+                              "Post-run export-only fix: encode XGBoost missing=NaN as the string nan in strict JSON; estimator behavior unchanged, no refit. Plot labels shortened and notebook cell IDs added for format compatibility."
+                          ],
+    "cross_batch_test_date_overlaps":  [
+                                           {
+                                               "reserved_test_batch":  "heap_1",
+                                               "used_in_batch":  "heap_2",
+                                               "used_split":  "train",
+                                               "shared_dates":  17,
+                                               "start":  "2023-12-05T00:00:00",
+                                               "end":  "2023-12-21T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_1",
+                                               "used_in_batch":  "heap_3",
+                                               "used_split":  "train",
+                                               "shared_dates":  17,
+                                               "start":  "2023-12-05T00:00:00",
+                                               "end":  "2023-12-21T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_1",
+                                               "used_in_batch":  "heap_4",
+                                               "used_split":  "train",
+                                               "shared_dates":  17,
+                                               "start":  "2023-12-05T00:00:00",
+                                               "end":  "2023-12-21T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_1",
+                                               "used_in_batch":  "heap_5",
+                                               "used_split":  "train",
+                                               "shared_dates":  17,
+                                               "start":  "2023-12-05T00:00:00",
+                                               "end":  "2023-12-21T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_1",
+                                               "used_in_batch":  "stack_1",
+                                               "used_split":  "train",
+                                               "shared_dates":  17,
+                                               "start":  "2023-12-05T00:00:00",
+                                               "end":  "2023-12-21T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_2",
+                                               "used_in_batch":  "heap_3",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2024-03-18T00:00:00",
+                                               "end":  "2024-04-22T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_2",
+                                               "used_in_batch":  "heap_4",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2024-03-18T00:00:00",
+                                               "end":  "2024-04-22T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_2",
+                                               "used_in_batch":  "heap_5",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2024-03-18T00:00:00",
+                                               "end":  "2024-04-22T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_2",
+                                               "used_in_batch":  "stack_2",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2024-03-18T00:00:00",
+                                               "end":  "2024-04-22T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_3",
+                                               "used_in_batch":  "heap_4",
+                                               "used_split":  "train",
+                                               "shared_dates":  19,
+                                               "start":  "2024-10-09T00:00:00",
+                                               "end":  "2024-10-27T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_3",
+                                               "used_in_batch":  "heap_4",
+                                               "used_split":  "validation",
+                                               "shared_dates":  53,
+                                               "start":  "2024-10-28T00:00:00",
+                                               "end":  "2024-12-19T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_3",
+                                               "used_in_batch":  "heap_5",
+                                               "used_split":  "train",
+                                               "shared_dates":  72,
+                                               "start":  "2024-10-09T00:00:00",
+                                               "end":  "2024-12-19T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_3",
+                                               "used_in_batch":  "stack_2",
+                                               "used_split":  "validation",
+                                               "shared_dates":  19,
+                                               "start":  "2024-10-09T00:00:00",
+                                               "end":  "2024-10-27T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_3",
+                                               "used_in_batch":  "stack_3",
+                                               "used_split":  "train",
+                                               "shared_dates":  72,
+                                               "start":  "2024-10-09T00:00:00",
+                                               "end":  "2024-12-19T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_4",
+                                               "used_in_batch":  "heap_5",
+                                               "used_split":  "train",
+                                               "shared_dates":  91,
+                                               "start":  "2025-01-25T00:00:00",
+                                               "end":  "2025-04-25T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_4",
+                                               "used_in_batch":  "stack_3",
+                                               "used_split":  "train",
+                                               "shared_dates":  20,
+                                               "start":  "2025-01-25T00:00:00",
+                                               "end":  "2025-02-13T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_4",
+                                               "used_in_batch":  "stack_3",
+                                               "used_split":  "validation",
+                                               "shared_dates":  35,
+                                               "start":  "2025-02-14T00:00:00",
+                                               "end":  "2025-03-20T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_4",
+                                               "used_in_batch":  "stack_4",
+                                               "used_split":  "train",
+                                               "shared_dates":  91,
+                                               "start":  "2025-01-25T00:00:00",
+                                               "end":  "2025-04-25T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_5",
+                                               "used_in_batch":  "stack_4",
+                                               "used_split":  "train",
+                                               "shared_dates":  2,
+                                               "start":  "2025-12-01T00:00:00",
+                                               "end":  "2025-12-02T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "heap_5",
+                                               "used_in_batch":  "stack_4",
+                                               "used_split":  "validation",
+                                               "shared_dates":  71,
+                                               "start":  "2025-12-03T00:00:00",
+                                               "end":  "2026-02-11T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "stack_1",
+                                               "used_in_batch":  "heap_3",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2024-03-18T00:00:00",
+                                               "end":  "2024-04-22T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "stack_1",
+                                               "used_in_batch":  "heap_4",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2024-03-18T00:00:00",
+                                               "end":  "2024-04-22T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "stack_1",
+                                               "used_in_batch":  "heap_5",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2024-03-18T00:00:00",
+                                               "end":  "2024-04-22T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "stack_1",
+                                               "used_in_batch":  "stack_2",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2024-03-18T00:00:00",
+                                               "end":  "2024-04-22T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "stack_2",
+                                               "used_in_batch":  "heap_4",
+                                               "used_split":  "validation",
+                                               "shared_dates":  53,
+                                               "start":  "2024-10-28T00:00:00",
+                                               "end":  "2024-12-19T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "stack_2",
+                                               "used_in_batch":  "heap_5",
+                                               "used_split":  "train",
+                                               "shared_dates":  53,
+                                               "start":  "2024-10-28T00:00:00",
+                                               "end":  "2024-12-19T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "stack_2",
+                                               "used_in_batch":  "stack_3",
+                                               "used_split":  "train",
+                                               "shared_dates":  53,
+                                               "start":  "2024-10-28T00:00:00",
+                                               "end":  "2024-12-19T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "stack_3",
+                                               "used_in_batch":  "heap_5",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2025-03-21T00:00:00",
+                                               "end":  "2025-04-25T00:00:00"
+                                           },
+                                           {
+                                               "reserved_test_batch":  "stack_3",
+                                               "used_in_batch":  "stack_4",
+                                               "used_split":  "train",
+                                               "shared_dates":  36,
+                                               "start":  "2025-03-21T00:00:00",
+                                               "end":  "2025-04-25T00:00:00"
+                                           }
+                                       ],
+    "latest_common_unscored_tail":  {
+                                        "start":  "2026-02-12T00:00:00",
+                                        "end":  "2026-04-24T00:00:00",
+                                        "dates":  72
+                                    },
+    "finished_at_utc":  "2026-12-26T20:56:05.646537+00:00",
+    "post_run_export_code_sha256":  "8b755d36d35aba6bc9ab56adf6f26438867aeb27f45e1d6f9491a56adc751ac8"
+}

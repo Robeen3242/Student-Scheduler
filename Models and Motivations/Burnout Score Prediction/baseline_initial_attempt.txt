@@ -1,0 +1,124 @@
+wandb: Tracking run with wandb version 0.30.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in C:\Users\rliu3\Projects\Student-Scheduler\wandb\offline-run-20261106_113112-uit7lbo5
+wandb: View this run in the terminal with `wandb leet`
+wandb: 
+wandb: Run summary:
+wandb:       train_mae 0.28959
+wandb:        train_r2 0.95795
+wandb:      train_rmse 0.4131
+wandb:  validation_mae 0.49131
+wandb:   validation_r2 0.65043
+wandb: validation_rmse 0.65344
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync C:\Users\rliu3\Projects\Student-Scheduler\wandb\offline-run-20261106_113112-uit7lbo5
+wandb: Find logs at: .\wandb\offline-run-20261106_113112-uit7lbo5\logs
+wandb: Tracking run with wandb version 0.30.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in C:\Users\rliu3\Projects\Student-Scheduler\wandb\offline-run-20261106_113113-34uxv0dt
+wandb: View this run in the terminal with `wandb leet`
+wandb: 
+wandb: Run summary:
+wandb:       train_mae 0.16422
+wandb:        train_r2 0.98701
+wandb:      train_rmse 0.22964
+wandb:  validation_mae 0.51118
+wandb:   validation_r2 0.60905
+wandb: validation_rmse 0.69103
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync C:\Users\rliu3\Projects\Student-Scheduler\wandb\offline-run-20261106_113113-34uxv0dt
+wandb: Find logs at: .\wandb\offline-run-20261106_113113-34uxv0dt\logs
+wandb: Tracking run with wandb version 0.30.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in C:\Users\rliu3\Projects\Student-Scheduler\wandb\offline-run-20261106_113114-mwfp0jxq
+wandb: View this run in the terminal with `wandb leet`
+wandb: 
+wandb: Run summary:
+wandb:       train_mae 0.00053
+wandb:        train_r2 1.0
+wandb:      train_rmse 0.00075
+wandb:  validation_mae 0.60173
+wandb:   validation_r2 0.43771
+wandb: validation_rmse 0.82874
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync C:\Users\rliu3\Projects\Student-Scheduler\wandb\offline-run-20261106_113114-mwfp0jxq
+wandb: Find logs at: .\wandb\offline-run-20261106_113114-mwfp0jxq\logs
+wandb: Tracking run with wandb version 0.30.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in C:\Users\rliu3\Projects\Student-Scheduler\wandb\offline-run-20261106_113115-fe1so1fp
+wandb: View this run in the terminal with `wandb leet`
+Traceback (most recent call last):
+  File "C:\Users\rliu3\Projects\Student-Scheduler\Models and Motivations\Burnout Score Prediction\Models\train.py", line 99, in main
+    validation_predictions = model.predict(X_validation)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\pipeline.py", line 797, in predict
+    return self.steps[-1][1].predict(Xt, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\linear_model\_base.py", line 355, in predict
+    return super().predict(X)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\linear_model\_base.py", line 316, in predict
+    return self._decision_function(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\linear_model\_base.py", line 294, in _decision_function
+    X = validate_data(self, X, accept_sparse=["csr", "csc", "coo"], reset=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\utils\validation.py", line 3038, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1087, in check_array
+    _assert_all_finite(
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\utils\validation.py", line 137, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\utils\validation.py", line 186, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains NaN.
+LinearRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync C:\Users\rliu3\Projects\Student-Scheduler\wandb\offline-run-20261106_113115-fe1so1fp
+wandb: Find logs at: .\wandb\offline-run-20261106_113115-fe1so1fp\logs
+Loaded 5 heap batches.
+Heap batch 1 shape: (108, 25)
+Train: (75, 23), Validation: (16, 23), Test: (17, 23)
+linear_regression | heap batch 1 | Train MAE=0.305, RMSE=0.400, R2=0.910 | Validation MAE=0.422, RMSE=0.538, R2=0.718
+random_forest | heap batch 1 | Train MAE=0.195, RMSE=0.267, R2=0.960 | Validation MAE=0.491, RMSE=0.608, R2=0.641
+xgboost | heap batch 1 | Train MAE=0.000, RMSE=0.001, R2=1.000 | Validation MAE=0.651, RMSE=0.850, R2=0.297
+Heap batch 2 shape: (231, 25)
+Train: (161, 23), Validation: (34, 23), Test: (36, 23)
+linear_regression | heap batch 2 | Train MAE=0.290, RMSE=0.413, R2=0.958 | Validation MAE=0.491, RMSE=0.653, R2=0.650
+random_forest | heap batch 2 | Train MAE=0.164, RMSE=0.230, R2=0.987 | Validation MAE=0.511, RMSE=0.691, R2=0.609
+xgboost | heap batch 2 | Train MAE=0.001, RMSE=0.001, R2=1.000 | Validation MAE=0.602, RMSE=0.829, R2=0.438
+Heap batch 3 shape: (472, 25)
+Train: (330, 23), Validation: (70, 23), Test: (72, 23)
+Traceback (most recent call last):
+  File "C:\Users\rliu3\Projects\Student-Scheduler\Models and Motivations\Burnout Score Prediction\Models\train.py", line 133, in <module>
+    main()
+  File "C:\Users\rliu3\Projects\Student-Scheduler\Models and Motivations\Burnout Score Prediction\Models\train.py", line 99, in main
+    validation_predictions = model.predict(X_validation)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\pipeline.py", line 797, in predict
+    return self.steps[-1][1].predict(Xt, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\linear_model\_base.py", line 355, in predict
+    return super().predict(X)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\linear_model\_base.py", line 316, in predict
+    return self._decision_function(X)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\linear_model\_base.py", line 294, in _decision_function
+    X = validate_data(self, X, accept_sparse=["csr", "csc", "coo"], reset=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\utils\validation.py", line 3038, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1087, in check_array
+    _assert_all_finite(
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\utils\validation.py", line 137, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "C:\Users\rliu3\Projects\Student-Scheduler\.venv\Lib\site-packages\sklearn\utils\validation.py", line 186, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains NaN.
+LinearRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values

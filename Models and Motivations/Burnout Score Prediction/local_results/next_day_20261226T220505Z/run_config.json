@@ -1,0 +1,579 @@
+{
+  "started_at_utc": "2026-12-26T22:05:16.781172+00:00",
+  "target": "target_burnout_tomorrow",
+  "target_horizon_days": 1,
+  "purge_days": 1,
+  "feature_names": [
+    "stress_wma_3",
+    "stress_wma_7",
+    "energy_wma_3",
+    "energy_wma_7",
+    "mood_wma_3",
+    "mood_wma_7",
+    "burnout_wma_3",
+    "burnout_wma_7",
+    "sleep_wma_3",
+    "sleep_wma_7",
+    "time_spent_wma_3",
+    "time_spent_wma_7",
+    "burnout"
+  ],
+  "split_percentages": {
+    "train": 70,
+    "validation": 15,
+    "test": 15
+  },
+  "code_revision": "c06256a95fdd856ab2f3fae8b79b8860b0c0b58c",
+  "working_tree_status": "M .gitignore\n D \"Models and Motivations/Burnout Score Prediction/01_Burnout_Feature_Design.ipynb\"\n D \"Models and Motivations/Burnout Score Prediction/02_Model_Selection.ipynb\"\n D \"Models and Motivations/Burnout Score Prediction/03_Data_Pipeline_Design.ipynb\"\n M \"Models and Motivations/Burnout Score Prediction/Models/preprocessing.py\"\n M \"Models and Motivations/Burnout Score Prediction/Models/train.py\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_1.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_2.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_3.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_4.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_5.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/stack_batch_1.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/stack_batch_2.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/stack_batch_3.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/stack_batch_4.csv\"\n D \"Models and Motivations/Data Processing/Data/Data_FeaTuring.py\"\n D \"Models and Motivations/Data Processing/Data/META_Data_Cleaning.py\"\n D \"Models and Motivations/Data Processing/Data/Semester_HeapAndStack.py\"\n D \"Models and Motivations/Data Processing/Data/__pycache__/Data_FeaTuring.cpython-311.pyc\"\n D \"Models and Motivations/Data Processing/Data/__pycache__/META_Data_Cleaning.cpython-311.pyc\"\n D \"Models and Motivations/Data Processing/Data/__pycache__/Semester_HeapAndStack.cpython-311.pyc\"\n D \"Models and Motivations/Data Processing/Data/fall_2023_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/fall_2023_tasks.csv\"\n D \"Models and Motivations/Data Processing/Data/fall_2024_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/fall_2024_tasks.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2024_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2024_tasks.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2025_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2025_tasks.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2026_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2026_tasks.csv\"\n M \"Models and Motivations/SKILL.md\"\n M README.md\n?? Legacy/\n?? \"Models and Motivations/Burnout Score Prediction/00_Scheduler_ML_Overview.ipynb\"\n?? \"Models and Motivations/Burnout Score Prediction/04_Testing_and_Validation.ipynb\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/next_day_training.py\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/report_baseline.py\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/requirements.txt\"\n?? \"Models and Motivations/Burnout Score Prediction/baseline_initial_attempt.txt\"\n?? \"Models and Motivations/Burnout Score Prediction/baseline_initial_inputs/\"\n?? \"Models and Motivations/Burnout Score Prediction/baseline_initial_results.json\"\n?? \"Models and Motivations/Burnout Score Prediction/local_results/\"\n?? \"Models and Motivations/Data Processing/NEXT_DAY.md\"\n?? \"Models and Motivations/Data Processing/README.md\"\n?? \"Models and Motivations/Data Processing/audit_features.py\"\n?? \"Models and Motivations/Data Processing/data/processed/\"\n?? \"Models and Motivations/Data Processing/data/raw/\"\n?? \"Models and Motivations/Data Processing/data_processing/\"\n?? \"Models and Motivations/Data Processing/generate_batches.py\"\n?? \"Models and Motivations/Data Processing/reports/\"\n?? \"Models and Motivations/Data Processing/tests/\"\n?? references/",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.2.0"
+  },
+  "model_parameters": {
+    "linear_regression": {
+      "memory": null,
+      "steps": [
+        [
+          "scaler",
+          "StandardScaler()"
+        ],
+        [
+          "regressor",
+          "LinearRegression()"
+        ]
+      ],
+      "transform_input": null,
+      "verbose": false,
+      "scaler": "StandardScaler()",
+      "regressor": "LinearRegression()",
+      "scaler__copy": true,
+      "scaler__with_mean": true,
+      "scaler__with_std": true,
+      "regressor__copy_X": true,
+      "regressor__fit_intercept": true,
+      "regressor__n_jobs": null,
+      "regressor__positive": false,
+      "regressor__tol": 1e-06
+    },
+    "random_forest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": null,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "xgboost": {
+      "objective": "reg:squarederror",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": null,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": false,
+      "eval_metric": null,
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": null,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": null,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": "nan",
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": null,
+      "n_jobs": null,
+      "num_parallel_tree": null,
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": null,
+      "tree_method": null,
+      "validate_parameters": null,
+      "verbosity": null
+    }
+  },
+  "random_seeds": {
+    "linear_regression": {},
+    "random_forest": {
+      "random_state": 42
+    },
+    "xgboost": {
+      "random_state": 42
+    }
+  },
+  "preprocessing": {
+    "input_imputation": "causal semester-local ffill upstream",
+    "target_imputation": null,
+    "linear_scaling": "existing StandardScaler pipeline; training data only",
+    "shuffle": false,
+    "tuning": false
+  },
+  "data_provenance": {
+    "target": "target_burnout_tomorrow",
+    "target_horizon_days": 1,
+    "feature_columns": [
+      "stress_wma_3",
+      "stress_wma_7",
+      "energy_wma_3",
+      "energy_wma_7",
+      "mood_wma_3",
+      "mood_wma_7",
+      "burnout_wma_3",
+      "burnout_wma_7",
+      "sleep_wma_3",
+      "sleep_wma_7",
+      "time_spent_wma_3",
+      "time_spent_wma_7",
+      "burnout"
+    ],
+    "input_policy": "causal ffill from original recorded cells, separately within each semester; no initial defaults",
+    "target_policy": "original unfilled next-calendar-day recorded burnout in the same semester; never imputed or inserted",
+    "history_policy": "inserted calendar/source rows never contribute wellness-history observations; no between-semester rows",
+    "recorded_is_not_verified_observed": true,
+    "schedule_features": "excluded: supplied task files lack as-of knowledge timestamps",
+    "rating_source_provenance": "unknown unless explicitly supplied in source_kind/source_is_synthetic",
+    "sources": [
+      {
+        "file": "fall_2023_ratings.csv",
+        "sha256": "d86f6f4f3511a2436107be1c5093576cadb5a9ff78f38d89de39806ef0833c76"
+      },
+      {
+        "file": "winter_2024_ratings.csv",
+        "sha256": "159054a2a1d85f419a138fcc48da48d4540021df697403629dcf5ec026002f72"
+      },
+      {
+        "file": "fall_2024_ratings.csv",
+        "sha256": "ef62dc6bd678452a7312f19121e4420ad0e63d4ac1ee760286293db3dd6b00ce"
+      },
+      {
+        "file": "winter_2025_ratings.csv",
+        "sha256": "e668d2ecc908e6ec0ca2edac975d7b4afb30f7bfcfb052c77ef640dd1a5d6c92"
+      },
+      {
+        "file": "winter_2026_ratings.csv",
+        "sha256": "70f90718ff943e3bd2f22daf7f8b9d1d35e933c497c04e33ef4b5ad53404a38f"
+      }
+    ],
+    "semesters": [
+      {
+        "semester": "fall_2023",
+        "calendar_rows": 108,
+        "inserted_rows": 0,
+        "eligible_examples": 79,
+        "excluded_targets": 29,
+        "incomplete_inputs": 0,
+        "recorded_synthetic_rows": 0
+      },
+      {
+        "semester": "winter_2024",
+        "calendar_rows": 106,
+        "inserted_rows": 0,
+        "eligible_examples": 81,
+        "excluded_targets": 25,
+        "incomplete_inputs": 0,
+        "recorded_synthetic_rows": 0
+      },
+      {
+        "semester": "fall_2024",
+        "calendar_rows": 108,
+        "inserted_rows": 0,
+        "eligible_examples": 89,
+        "excluded_targets": 19,
+        "incomplete_inputs": 0,
+        "recorded_synthetic_rows": 0
+      },
+      {
+        "semester": "winter_2025",
+        "calendar_rows": 110,
+        "inserted_rows": 0,
+        "eligible_examples": 91,
+        "excluded_targets": 19,
+        "incomplete_inputs": 0,
+        "recorded_synthetic_rows": 0
+      },
+      {
+        "semester": "winter_2026",
+        "calendar_rows": 110,
+        "inserted_rows": 0,
+        "eligible_examples": 101,
+        "excluded_targets": 9,
+        "incomplete_inputs": 0,
+        "recorded_synthetic_rows": 0
+      }
+    ],
+    "known_synthetic_source_data": [
+      {
+        "file": "fall_2023_tasks.csv",
+        "explicit_synthetic_task_rows": 0,
+        "reconstructed_or_estimated_task_rows": 31,
+        "used_in_next_day_features": false
+      },
+      {
+        "file": "fall_2024_tasks.csv",
+        "explicit_synthetic_task_rows": 3,
+        "reconstructed_or_estimated_task_rows": 38,
+        "used_in_next_day_features": false
+      },
+      {
+        "file": "winter_2024_tasks.csv",
+        "explicit_synthetic_task_rows": 0,
+        "reconstructed_or_estimated_task_rows": 20,
+        "used_in_next_day_features": false
+      },
+      {
+        "file": "winter_2025_tasks.csv",
+        "explicit_synthetic_task_rows": 3,
+        "reconstructed_or_estimated_task_rows": 44,
+        "used_in_next_day_features": false
+      },
+      {
+        "file": "winter_2026_tasks.csv",
+        "explicit_synthetic_task_rows": 0,
+        "reconstructed_or_estimated_task_rows": 38,
+        "used_in_next_day_features": false
+      }
+    ]
+  },
+  "code_and_input_files": [
+    {
+      "path": "Models and Motivations\\Burnout Score Prediction\\Models\\evaluate.py",
+      "sha256": "4afa9485a59c554bd77341f5a8cf9e883af5ffb11c4167ab241b1177113e28c5"
+    },
+    {
+      "path": "Models and Motivations\\Burnout Score Prediction\\Models\\models.py",
+      "sha256": "718f8bed9a8fd99a60a0e515f33fbd44f5bce32bad9bd0f1051e6c6fb9fe0f0a"
+    },
+    {
+      "path": "Models and Motivations\\Burnout Score Prediction\\Models\\next_day_training.py",
+      "sha256": "acf1a389e551bc56871c00129db1ed29f99eaff5fbc1e3156f950a7714f35b14"
+    },
+    {
+      "path": "Models and Motivations\\Burnout Score Prediction\\Models\\preprocessing.py",
+      "sha256": "007688985a23b472f8c62fddb0245fc11104bcf2176a72005686497b354a0b9f"
+    },
+    {
+      "path": "Models and Motivations\\Burnout Score Prediction\\Models\\report_baseline.py",
+      "sha256": "2329984485f109b017104dc0903d1e9ee4e24d381a3e481321f850529f930ad1"
+    },
+    {
+      "path": "Models and Motivations\\Burnout Score Prediction\\Models\\train.py",
+      "sha256": "7bfa4f8b1ae431794eb2ccdcc029d3e2d7e519773de0db95b4d22b7fb6e689e4"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data_processing\\__init__.py",
+      "sha256": "202548e24a8dc06d9cdf9e555772a379a0b0714074aade57e47d0b5754badb8d"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data_processing\\audit.py",
+      "sha256": "5aae22fda1c9c3efa5e7feb4ed0bb85a044b7016105a44d9d0a103b2e043ec78"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data_processing\\batches.py",
+      "sha256": "1ea19ecce3d0b68a61d4242c7370498d6c2b2dadf0ac12229b881a77c03e00cb"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data_processing\\cleaning.py",
+      "sha256": "21b35fb39a0b34fcc4182fc11a3a02d56d67f43985ccad037244f13ac12f111f"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data_processing\\features.py",
+      "sha256": "1b46e0beac6ecb83fa61fda0a4a29f64284cc59d51396db4dd7dda1a046c09c2"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data_processing\\next_day.py",
+      "sha256": "a449372912dc0cbfb17d09c8510a5642bee8d44c672964e36274c49a7ac68012"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data_processing\\paths.py",
+      "sha256": "87d065a27391f9127d6f117619b6b1453dacd944b84ec53de5a0f1edbfa5a22f"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data_processing\\validation\\__init__.py",
+      "sha256": "ac5845f8619b1e70d13828c65a509dde62e31831e907718b897b312460fd2acd"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data_processing\\validation\\audit.py",
+      "sha256": "f1d690505d3f4f47277210fedad9434ac35f7b0dc664c6118fb696ffdc345d1e"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\heap_batch_1.csv",
+      "sha256": "bb699b44589b92fab276ad864ae0dd0258b94049871ffed3c2be25ff4eaf8405"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\heap_batch_2.csv",
+      "sha256": "900cb607dea671554bf61533aa061a4b69b8b26116d71f304fcda4ea801e09ff"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\heap_batch_3.csv",
+      "sha256": "f2f66caa807a1900e1eda978d615f50ae506f85b2380374d0b59ac002455a4e7"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\heap_batch_4.csv",
+      "sha256": "e1e7fe7f58d747e5df337e520de98c0ef090ba9f6a7f248aaa6e59a7052c211f"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\heap_batch_5.csv",
+      "sha256": "93ff5934c5036ea4ac09e2dc41083bef0009989a8f3e7c33932e5b7c20c24c3c"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\semester_rows.csv",
+      "sha256": "c916fa5ab8d22678b316a462b4e52cadb57bb079d7fb3e2bfe75af146d0203cf"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\stack_batch_1.csv",
+      "sha256": "900cb607dea671554bf61533aa061a4b69b8b26116d71f304fcda4ea801e09ff"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\stack_batch_2.csv",
+      "sha256": "4120bc6158e4a73ea527c6ac5276f46a177229d773bfed4b6cb0a1882c59ebd7"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\stack_batch_3.csv",
+      "sha256": "12e602d2b26d2a1fca9d02a49e3a46e91042483c9cf32f845efb9779a059ec3b"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\stack_batch_4.csv",
+      "sha256": "87f968b85f896127ddfd9a35fd5be81991686c734fe4c08891e31ce676383951"
+    },
+    {
+      "path": "Models and Motivations\\Data Processing\\data\\processed\\next_day\\provenance.json",
+      "sha256": "de1d978df8409b85b5221af05bf93b64650606469b7fc9a06c8502d96875cffd"
+    }
+  ],
+  "test_policy": "Date/count metadata only; no test X/y preparation, predictions or metrics.",
+  "limitations": [
+    "Recorded source ratings are not verified real observations.",
+    "Explicit synthetic sources are identified in provenance, not relabeled observed.",
+    "Schedule features withheld because historical knowledge timestamps are unavailable.",
+    "Heap/Stack histories overlap; per-batch holdouts are not a globally frozen holdout."
+  ],
+  "batches": [
+    {
+      "batch": "heap_1",
+      "eligible_rows": 79,
+      "purged_rows": 1,
+      "splits": {
+        "train": {
+          "samples": 54,
+          "start": "2023-09-05T00:00:00",
+          "end": "2023-11-18T00:00:00"
+        },
+        "validation": {
+          "samples": 11,
+          "start": "2023-11-20T00:00:00",
+          "end": "2023-12-03T00:00:00"
+        },
+        "test": {
+          "samples": 13,
+          "start": "2023-12-05T00:00:00",
+          "end": "2023-12-20T00:00:00"
+        }
+      }
+    },
+    {
+      "batch": "heap_2",
+      "eligible_rows": 160,
+      "purged_rows": 2,
+      "splits": {
+        "train": {
+          "samples": 111,
+          "start": "2023-09-05T00:00:00",
+          "end": "2024-02-17T00:00:00"
+        },
+        "validation": {
+          "samples": 23,
+          "start": "2024-02-19T00:00:00",
+          "end": "2024-03-21T00:00:00"
+        },
+        "test": {
+          "samples": 24,
+          "start": "2024-03-23T00:00:00",
+          "end": "2024-04-21T00:00:00"
+        }
+      }
+    },
+    {
+      "batch": "heap_3",
+      "eligible_rows": 249,
+      "purged_rows": 1,
+      "splits": {
+        "train": {
+          "samples": 173,
+          "start": "2023-09-05T00:00:00",
+          "end": "2024-09-20T00:00:00"
+        },
+        "validation": {
+          "samples": 37,
+          "start": "2024-09-22T00:00:00",
+          "end": "2024-11-02T00:00:00"
+        },
+        "test": {
+          "samples": 38,
+          "start": "2024-11-04T00:00:00",
+          "end": "2024-12-18T00:00:00"
+        }
+      }
+    },
+    {
+      "batch": "heap_4",
+      "eligible_rows": 340,
+      "purged_rows": 2,
+      "splits": {
+        "train": {
+          "samples": 236,
+          "start": "2023-09-05T00:00:00",
+          "end": "2024-12-01T00:00:00"
+        },
+        "validation": {
+          "samples": 50,
+          "start": "2024-12-04T00:00:00",
+          "end": "2025-02-17T00:00:00"
+        },
+        "test": {
+          "samples": 52,
+          "start": "2025-02-19T00:00:00",
+          "end": "2025-04-23T00:00:00"
+        }
+      }
+    },
+    {
+      "batch": "heap_5",
+      "eligible_rows": 441,
+      "purged_rows": 2,
+      "splits": {
+        "train": {
+          "samples": 307,
+          "start": "2023-09-05T00:00:00",
+          "end": "2025-03-11T00:00:00"
+        },
+        "validation": {
+          "samples": 65,
+          "start": "2025-03-13T00:00:00",
+          "end": "2026-02-09T00:00:00"
+        },
+        "test": {
+          "samples": 67,
+          "start": "2026-02-11T00:00:00",
+          "end": "2026-04-23T00:00:00"
+        }
+      }
+    },
+    {
+      "batch": "stack_1",
+      "eligible_rows": 160,
+      "purged_rows": 2,
+      "splits": {
+        "train": {
+          "samples": 111,
+          "start": "2023-09-05T00:00:00",
+          "end": "2024-02-17T00:00:00"
+        },
+        "validation": {
+          "samples": 23,
+          "start": "2024-02-19T00:00:00",
+          "end": "2024-03-21T00:00:00"
+        },
+        "test": {
+          "samples": 24,
+          "start": "2024-03-23T00:00:00",
+          "end": "2024-04-21T00:00:00"
+        }
+      }
+    },
+    {
+      "batch": "stack_2",
+      "eligible_rows": 170,
+      "purged_rows": 1,
+      "splits": {
+        "train": {
+          "samples": 118,
+          "start": "2024-01-08T00:00:00",
+          "end": "2024-10-17T00:00:00"
+        },
+        "validation": {
+          "samples": 24,
+          "start": "2024-10-20T00:00:00",
+          "end": "2024-11-14T00:00:00"
+        },
+        "test": {
+          "samples": 27,
+          "start": "2024-11-16T00:00:00",
+          "end": "2024-12-18T00:00:00"
+        }
+      }
+    },
+    {
+      "batch": "stack_3",
+      "eligible_rows": 180,
+      "purged_rows": 2,
+      "splits": {
+        "train": {
+          "samples": 124,
+          "start": "2024-09-03T00:00:00",
+          "end": "2025-02-14T00:00:00"
+        },
+        "validation": {
+          "samples": 26,
+          "start": "2025-02-16T00:00:00",
+          "end": "2025-03-16T00:00:00"
+        },
+        "test": {
+          "samples": 28,
+          "start": "2025-03-18T00:00:00",
+          "end": "2025-04-23T00:00:00"
+        }
+      }
+    },
+    {
+      "batch": "stack_4",
+      "eligible_rows": 192,
+      "purged_rows": 2,
+      "splits": {
+        "train": {
+          "samples": 133,
+          "start": "2025-01-06T00:00:00",
+          "end": "2026-02-18T00:00:00"
+        },
+        "validation": {
+          "samples": 27,
+          "start": "2026-02-20T00:00:00",
+          "end": "2026-03-20T00:00:00"
+        },
+        "test": {
+          "samples": 30,
+          "start": "2026-03-23T00:00:00",
+          "end": "2026-04-23T00:00:00"
+        }
+      }
+    }
+  ],
+  "finished_at_utc": "2026-12-26T22:05:21.461330+00:00"
+}

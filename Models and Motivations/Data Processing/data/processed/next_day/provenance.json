@@ -1,0 +1,126 @@
+{
+  "target": "target_burnout_tomorrow",
+  "target_horizon_days": 1,
+  "feature_columns": [
+    "stress_wma_3",
+    "stress_wma_7",
+    "energy_wma_3",
+    "energy_wma_7",
+    "mood_wma_3",
+    "mood_wma_7",
+    "burnout_wma_3",
+    "burnout_wma_7",
+    "sleep_wma_3",
+    "sleep_wma_7",
+    "time_spent_wma_3",
+    "time_spent_wma_7",
+    "burnout"
+  ],
+  "input_policy": "causal ffill from original recorded cells, separately within each semester; no initial defaults",
+  "target_policy": "original unfilled next-calendar-day recorded burnout in the same semester; never imputed or inserted",
+  "history_policy": "inserted calendar/source rows never contribute wellness-history observations; no between-semester rows",
+  "recorded_is_not_verified_observed": true,
+  "schedule_features": "excluded: supplied task files lack as-of knowledge timestamps",
+  "rating_source_provenance": "unknown unless explicitly supplied in source_kind/source_is_synthetic",
+  "sources": [
+    {
+      "file": "fall_2023_ratings.csv",
+      "sha256": "d86f6f4f3511a2436107be1c5093576cadb5a9ff78f38d89de39806ef0833c76"
+    },
+    {
+      "file": "winter_2024_ratings.csv",
+      "sha256": "159054a2a1d85f419a138fcc48da48d4540021df697403629dcf5ec026002f72"
+    },
+    {
+      "file": "fall_2024_ratings.csv",
+      "sha256": "ef62dc6bd678452a7312f19121e4420ad0e63d4ac1ee760286293db3dd6b00ce"
+    },
+    {
+      "file": "winter_2025_ratings.csv",
+      "sha256": "e668d2ecc908e6ec0ca2edac975d7b4afb30f7bfcfb052c77ef640dd1a5d6c92"
+    },
+    {
+      "file": "winter_2026_ratings.csv",
+      "sha256": "70f90718ff943e3bd2f22daf7f8b9d1d35e933c497c04e33ef4b5ad53404a38f"
+    }
+  ],
+  "semesters": [
+    {
+      "semester": "fall_2023",
+      "calendar_rows": 108,
+      "inserted_rows": 0,
+      "eligible_examples": 79,
+      "excluded_targets": 29,
+      "incomplete_inputs": 0,
+      "recorded_synthetic_rows": 0
+    },
+    {
+      "semester": "winter_2024",
+      "calendar_rows": 106,
+      "inserted_rows": 0,
+      "eligible_examples": 81,
+      "excluded_targets": 25,
+      "incomplete_inputs": 0,
+      "recorded_synthetic_rows": 0
+    },
+    {
+      "semester": "fall_2024",
+      "calendar_rows": 108,
+      "inserted_rows": 0,
+      "eligible_examples": 89,
+      "excluded_targets": 19,
+      "incomplete_inputs": 0,
+      "recorded_synthetic_rows": 0
+    },
+    {
+      "semester": "winter_2025",
+      "calendar_rows": 110,
+      "inserted_rows": 0,
+      "eligible_examples": 91,
+      "excluded_targets": 19,
+      "incomplete_inputs": 0,
+      "recorded_synthetic_rows": 0
+    },
+    {
+      "semester": "winter_2026",
+      "calendar_rows": 110,
+      "inserted_rows": 0,
+      "eligible_examples": 101,
+      "excluded_targets": 9,
+      "incomplete_inputs": 0,
+      "recorded_synthetic_rows": 0
+    }
+  ],
+  "known_synthetic_source_data": [
+    {
+      "file": "fall_2023_tasks.csv",
+      "explicit_synthetic_task_rows": 0,
+      "reconstructed_or_estimated_task_rows": 31,
+      "used_in_next_day_features": false
+    },
+    {
+      "file": "fall_2024_tasks.csv",
+      "explicit_synthetic_task_rows": 3,
+      "reconstructed_or_estimated_task_rows": 38,
+      "used_in_next_day_features": false
+    },
+    {
+      "file": "winter_2024_tasks.csv",
+      "explicit_synthetic_task_rows": 0,
+      "reconstructed_or_estimated_task_rows": 20,
+      "used_in_next_day_features": false
+    },
+    {
+      "file": "winter_2025_tasks.csv",
+      "explicit_synthetic_task_rows": 3,
+      "reconstructed_or_estimated_task_rows": 44,
+      "used_in_next_day_features": false
+    },
+    {
+      "file": "winter_2026_tasks.csv",
+      "explicit_synthetic_task_rows": 0,
+      "reconstructed_or_estimated_task_rows": 38,
+      "used_in_next_day_features": false
+    }
+  ]
+}

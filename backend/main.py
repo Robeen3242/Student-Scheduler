@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Literal
@@ -8,10 +9,25 @@ from pydantic import BaseModel, Field
 import pandas as pd
 import os
 
+if __package__:
+    from .prediction import DEFAULT_MODEL_PATH, InsufficientHistory, PredictionService, PredictionSuccess
+else:
+    from prediction import DEFAULT_MODEL_PATH, InsufficientHistory, PredictionService, PredictionSuccess
+
 RATINGS_FILE = "ratings.csv"
 TASK_FILE = "tasks.csv"
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app):
+    try:
+        app.state.prediction_service = PredictionService.load(os.getenv('BURNOUT_MODEL_PATH', str(DEFAULT_MODEL_PATH)))
+    except (OSError, ValueError, KeyError, AttributeError):
+        # Scheduling/ratings still work if deployment has no usable model bundle.
+        app.state.prediction_service = None
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -57,6 +73,21 @@ class Course(BaseModel):
 daily_ratings: dict[str, DailyRating] = {}
 tasks: list[ScheduleTask] = []
 courses: list[Course] = []
+
+
+@app.get('/predictions/burnout', response_model=PredictionSuccess | InsufficientHistory)
+def predict_burnout(request: Request, as_of: date = Query(...)):
+    """Read application ratings through an explicit calendar date; never persist or train."""
+    if as_of == date.max:
+        raise HTTPException(status_code=422, detail='The requested date must allow a next calendar day.')
+    service = request.app.state.prediction_service
+    if service is None:
+        raise HTTPException(status_code=503, detail='Prediction model unavailable. Ask the developer to build/load a compatible bundle.')
+    ratings = [rating.model_dump() for rating in list(daily_ratings.values())]
+    try:
+        return service.predict(ratings, as_of)
+    except (ValueError, KeyError):
+        raise HTTPException(status_code=500, detail='Prediction could not be computed from the saved ratings.')
 
 @app.post("/ratings")
 async def create_rating(rating: DailyRating):

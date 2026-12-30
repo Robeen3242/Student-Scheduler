@@ -1,0 +1,8 @@
+{
+  "report_code_sha256": "e33403e41a78f6573db32eb90a774dc581160319e64cf5ec086d7784b4b2e4f5",
+  "verified_validation_records": 36,
+  "model_fits": 27,
+  "completed_model_fits": 27,
+  "recorded_code_differences": [],
+  "test_predictions_or_metrics": false
+}

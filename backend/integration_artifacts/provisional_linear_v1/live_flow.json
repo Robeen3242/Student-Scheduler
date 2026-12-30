@@ -1,0 +1,142 @@
+{
+  "verified_at_utc": "2026-12-30T06:44:43.802376+00:00",
+  "data_origin": "explicit synthetic fixture; no personal/user data",
+  "request": "GET /predictions/burnout?as_of=2001-01-10",
+  "fixture_ratings": [
+    {
+      "date": "2001-01-08",
+      "stress": 4,
+      "energy": 7,
+      "mood": 6,
+      "burnout": 3,
+      "sleep": 8,
+      "time_spent": 2.0,
+      "break_day": false
+    },
+    {
+      "date": "2001-01-09",
+      "stress": 5,
+      "energy": 6,
+      "mood": 5,
+      "burnout": 4,
+      "sleep": 7,
+      "time_spent": 3.0,
+      "break_day": false
+    },
+    {
+      "date": "2001-01-10",
+      "stress": 6,
+      "energy": 5,
+      "mood": 4,
+      "burnout": 5,
+      "sleep": 6,
+      "time_spent": 4.0,
+      "break_day": false
+    }
+  ],
+  "features": {
+    "stress_wma_3": 5.333333333333333,
+    "stress_wma_7": 5.111111111111111,
+    "energy_wma_3": 5.666666666666667,
+    "energy_wma_7": 5.888888888888889,
+    "mood_wma_3": 4.666666666666667,
+    "mood_wma_7": 4.888888888888889,
+    "burnout_wma_3": 4.333333333333333,
+    "burnout_wma_7": 4.111111111111111,
+    "sleep_wma_3": 6.666666666666667,
+    "sleep_wma_7": 6.888888888888889,
+    "time_spent_wma_3": 3.3333333333333335,
+    "time_spent_wma_7": 3.111111111111111,
+    "burnout": 5.0
+  },
+  "response": {
+    "as_of": "2001-01-10",
+    "target_date": "2001-01-11",
+    "model_version": "lr-next-day-20260210-802a41a24a3d",
+    "experimental": true,
+    "input_history": {
+      "state": "current",
+      "semester_start": "2001-01-01",
+      "latest_rating_date": "2001-01-10",
+      "age_days": 0,
+      "rows_in_7_day_window": 3,
+      "partial_history": true,
+      "imputed_fields": [],
+      "missing_fields": [],
+      "stale_fields": []
+    },
+    "status": "success",
+    "predicted_burnout": 4.453648962312737,
+    "displayed_burnout": 4.5,
+    "persistence_prediction": 5.0,
+    "displayed_persistence": 5.0,
+    "prediction_was_clipped": false,
+    "display_decimals": 1
+  },
+  "frontend_display": "Tomorrow (2001-01-11): 4.5 / 10",
+  "frontend_persistence": "Persistence prediction: 5.0 / 10",
+  "training_inference_features_match": true,
+  "direct_pipeline_and_http_prediction_match": true,
+  "empty_history_response": {
+    "as_of": "2001-01-10",
+    "target_date": "2001-01-11",
+    "model_version": "lr-next-day-20260210-802a41a24a3d",
+    "experimental": true,
+    "input_history": {
+      "state": "insufficient",
+      "semester_start": "2001-01-01",
+      "latest_rating_date": null,
+      "age_days": null,
+      "rows_in_7_day_window": 0,
+      "partial_history": true,
+      "imputed_fields": [],
+      "missing_fields": [
+        "stress",
+        "energy",
+        "mood",
+        "burnout",
+        "sleep",
+        "time_spent"
+      ],
+      "stale_fields": []
+    },
+    "status": "insufficient_history",
+    "message": "Add a complete rating in the current semester before predicting."
+  },
+  "stale_history_response": {
+    "as_of": "2001-01-13",
+    "target_date": "2001-01-14",
+    "model_version": "lr-next-day-20260210-802a41a24a3d",
+    "experimental": true,
+    "input_history": {
+      "state": "stale",
+      "semester_start": "2001-01-01",
+      "latest_rating_date": "2001-01-10",
+      "age_days": 3,
+      "rows_in_7_day_window": 3,
+      "partial_history": true,
+      "imputed_fields": [
+        "stress",
+        "energy",
+        "mood",
+        "burnout",
+        "sleep",
+        "time_spent"
+      ],
+      "missing_fields": [],
+      "stale_fields": [
+        "stress",
+        "energy",
+        "mood",
+        "burnout",
+        "sleep",
+        "time_spent"
+      ]
+    },
+    "status": "insufficient_history",
+    "message": "Rating history is too old for the three-day features. Add a recent complete rating."
+  },
+  "invalid_date_status": 422,
+  "bundle_sha256": "623e337f70c118f4447877fc7aa6555b83dd827ad8ecfc679f4d6207e612ce2c",
+  "scope": "Three fixture POSTs affected only the isolated server/temp CSV. No test/holdout scoring or refitting."
+}

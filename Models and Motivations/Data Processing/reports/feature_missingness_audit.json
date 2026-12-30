@@ -1,0 +1,1523 @@
+{
+  "boundary_checks": "Passed: all 23 feature formulas/boundaries, no-history averages, empty/invalid task windows, and export rejection",
+  "features": [
+    "stress_wma_3",
+    "stress_wma_7",
+    "energy_wma_3",
+    "energy_wma_7",
+    "mood_wma_3",
+    "mood_wma_7",
+    "burnout_wma_3",
+    "burnout_wma_7",
+    "sleep_wma_3",
+    "sleep_wma_7",
+    "time_spent_wma_3",
+    "time_spent_wma_7",
+    "days_until_next_exam",
+    "tasks_in3",
+    "tasks_in7",
+    "exams_in3",
+    "exams_in7",
+    "priority_sum7",
+    "avgppt7",
+    "max_priority7",
+    "course_count",
+    "course_count7",
+    "course_priority_load7"
+  ],
+  "batches": [
+    {
+      "file": "heap_batch_1.csv",
+      "rows": 108,
+      "baseline_sha256": "c57714354b72f9abdfa81eb279afaad0b02a304f9feab407f7542c99784ce195",
+      "missing_before": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "missing_after": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "filled_cells": [],
+      "corrected_sha256": "c57714354b72f9abdfa81eb279afaad0b02a304f9feab407f7542c99784ce195"
+    },
+    {
+      "file": "heap_batch_2.csv",
+      "rows": 231,
+      "baseline_sha256": "213bddc37db5aa227d270aaa4605172baa694d75a8107a611c932ce130cc93ee",
+      "missing_before": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "missing_after": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "filled_cells": [],
+      "corrected_sha256": "213bddc37db5aa227d270aaa4605172baa694d75a8107a611c932ce130cc93ee"
+    },
+    {
+      "file": "heap_batch_3.csv",
+      "rows": 472,
+      "baseline_sha256": "b8e4f381dcf70ebed5e1a9ab364774c023b0fe19663dc9fe6a07971c6cbe2709",
+      "missing_before": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 8,
+        "max_priority7": 8,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 8
+      },
+      "missing_after": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "filled_cells": [
+        {
+          "date": "2024-09-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        }
+      ],
+      "corrected_sha256": "35fdda023b5f7bc83eb613aecd92f5cf15d95e27e48d512f78a4d46e428a511e"
+    },
+    {
+      "file": "heap_batch_4.csv",
+      "rows": 599,
+      "baseline_sha256": "606e4c7afe43ea81fbe2bb9456cfa6b30726b1e50d4cd3f2e8a59432ac2d2171",
+      "missing_before": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 9,
+        "max_priority7": 9,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 9
+      },
+      "missing_after": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "filled_cells": [
+        {
+          "date": "2024-09-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        }
+      ],
+      "corrected_sha256": "8d65b8ed760913c4d283b6b3870ff2ed675be55209010624e908cd3ce0c4a6f7"
+    },
+    {
+      "file": "heap_batch_5.csv",
+      "rows": 963,
+      "baseline_sha256": "24544239abe9557d49407695b2670381ca7f19ee7e2f53d4fa92eb6f6e6f1b6c",
+      "missing_before": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 14,
+        "max_priority7": 14,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 14
+      },
+      "missing_after": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "filled_cells": [
+        {
+          "date": "2024-09-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-06",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-07",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-08",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-09",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-24",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-06",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-07",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-08",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-09",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-24",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-06",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-07",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-08",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-09",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-24",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        }
+      ],
+      "corrected_sha256": "6c7f8ae2107f7b533caf5ea4a9686a9561cde806eb2dcfd70124b806abe9dd89"
+    },
+    {
+      "file": "stack_batch_1.csv",
+      "rows": 231,
+      "baseline_sha256": "213bddc37db5aa227d270aaa4605172baa694d75a8107a611c932ce130cc93ee",
+      "missing_before": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "missing_after": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "filled_cells": [],
+      "corrected_sha256": "213bddc37db5aa227d270aaa4605172baa694d75a8107a611c932ce130cc93ee"
+    },
+    {
+      "file": "stack_batch_2.csv",
+      "rows": 347,
+      "baseline_sha256": "b1d25643a30b8bfe1afe4ed949ff7f581712a18a8afa63344b1ba2099436ac06",
+      "missing_before": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 8,
+        "max_priority7": 8,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 8
+      },
+      "missing_after": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "filled_cells": [
+        {
+          "date": "2024-09-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        }
+      ],
+      "corrected_sha256": "65c67da692e02a205098942101237918c5a69bb6bbac3f170d076231fb84756f"
+    },
+    {
+      "file": "stack_batch_3.csv",
+      "rows": 235,
+      "baseline_sha256": "9733d50ec0fc56781dc9d852915fcf23f778c3fcc4d10892cc30b5657bf6bb46",
+      "missing_before": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 9,
+        "max_priority7": 9,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 9
+      },
+      "missing_after": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "filled_cells": [
+        {
+          "date": "2024-09-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-04",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-09-05",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-11-30",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-01",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-02",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-03",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2024-12-19",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        }
+      ],
+      "corrected_sha256": "b6b20931b78b9447be64bdf0414fbc4ae230037f3a5d4e51a378b1fb6cf27bff"
+    },
+    {
+      "file": "stack_batch_4.csv",
+      "rows": 474,
+      "baseline_sha256": "4b3f777a7f6332da8e59eab4fdef55774e1852eeafad67a471b84742ccf9ab89",
+      "missing_before": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 6,
+        "max_priority7": 6,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 6
+      },
+      "missing_after": {
+        "stress_wma_3": 0,
+        "stress_wma_7": 0,
+        "energy_wma_3": 0,
+        "energy_wma_7": 0,
+        "mood_wma_3": 0,
+        "mood_wma_7": 0,
+        "burnout_wma_3": 0,
+        "burnout_wma_7": 0,
+        "sleep_wma_3": 0,
+        "sleep_wma_7": 0,
+        "time_spent_wma_3": 0,
+        "time_spent_wma_7": 0,
+        "days_until_next_exam": 0,
+        "tasks_in3": 0,
+        "tasks_in7": 0,
+        "exams_in3": 0,
+        "exams_in7": 0,
+        "priority_sum7": 0,
+        "avgppt7": 0,
+        "max_priority7": 0,
+        "course_count": 0,
+        "course_count7": 0,
+        "course_priority_load7": 0
+      },
+      "filled_cells": [
+        {
+          "date": "2025-04-25",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-06",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-07",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-08",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-09",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-24",
+          "feature": "avgppt7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-06",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-07",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-08",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-09",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-24",
+          "feature": "max_priority7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2025-04-25",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-06",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-07",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-08",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-09",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        },
+        {
+          "date": "2026-04-24",
+          "feature": "course_priority_load7",
+          "from": "NaN",
+          "to": 0
+        }
+      ],
+      "corrected_sha256": "9a9061666eb4d14ff99d21cfabbf22ba501ca965211f5fb2989157b716019ff7"
+    }
+  ],
+  "applied": true,
+  "total_filled_cells_vs_initial_baseline": 162
+}

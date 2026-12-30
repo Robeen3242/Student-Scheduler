@@ -8,6 +8,8 @@ import CalendarGrid from "./CalendarGrid";
 import RatingBox from "./RatingBox";
 import Modal from "./Modal";
 import Schedule from "./Schedule";
+import BurnoutPrediction from "./BurnoutPrediction";
+import { API_BASE_URL } from "../api/config";
 
 function getCalendarDays(year: number, month: number) {
   const dates: (Date | null)[] = [];
@@ -55,6 +57,9 @@ function Calendar() {
   const[ratingOpen, setRatingOpen] = useState(false);
   const [selectedRatingDate, setSelectedRatingDate] = useState(formatDate(today));
   const [ratings, setRatings] = useState<DailyRating[]>([]);
+  const [ratingsVersion, setRatingsVersion] = useState(0);
+  const [ratingsSaving, setRatingsSaving] = useState(false);
+  const [ratingSaveError, setRatingSaveError] = useState<string | null>(null);
 
 
   const[scheduleOpen, setScheduleOpen] = useState(false);
@@ -72,9 +77,11 @@ function Calendar() {
   useEffect(() => {
     async function loadRatings() {
       try {
-        const response = await fetch("http://127.0.0.1:8000/ratings");
+        const response = await fetch(`${API_BASE_URL}/ratings`);
+        if (!response.ok) throw new Error("Unable to load ratings");
         const data = await response.json();
         setRatings(data.ratings ?? []);
+        setRatingsVersion(previous => previous + 1);
       } catch (error) {
         console.warn("Unable to load ratings", error);
       }
@@ -82,7 +89,7 @@ function Calendar() {
 
     async function loadCourses() {
       try {
-        const response = await fetch("http://127.0.0.1:8000/courses");
+        const response = await fetch(`${API_BASE_URL}/courses`);
         const data = await response.json();
         setCourses(data.courses ?? []);
       } catch (error) {
@@ -102,7 +109,7 @@ function Calendar() {
 
   async function addTask(newTask: ScheduleTask) {
     setTasks(prev => [...prev, newTask]);
-    const response = await fetch("http://127.0.0.1:8000/tasks", {
+    const response = await fetch(`${API_BASE_URL}/tasks`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -115,7 +122,7 @@ function Calendar() {
 
   async function updateTask(updatedTask: ScheduleTask) {
     setTasks(prev => prev.map(task => task.taskId === updatedTask.taskId ? updatedTask : task));
-    const response = await fetch(`http://127.0.0.1:8000/tasks/${updatedTask.taskId}`, {
+    const response = await fetch(`${API_BASE_URL}/tasks/${updatedTask.taskId}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -137,7 +144,7 @@ function Calendar() {
         ...task,
         courseId: undefined,
       }));
-    await fetch(`http://127.0.0.1:8000/courses/${courseId}`, {
+    await fetch(`${API_BASE_URL}/courses/${courseId}`, {
       method: "DELETE",
     });
   }
@@ -145,6 +152,9 @@ function Calendar() {
   return (
     <div className="calendar-page">
       <h2>Calendar</h2>
+      <BurnoutPrediction key={`${selectedRatingDate}:${ratingsVersion}:${ratingsSaving}:${ratingSaveError}`}
+        asOf={selectedRatingDate} onDateChange={setSelectedRatingDate}
+        ratingsSaving={ratingsSaving} ratingSaveError={ratingSaveError} />
       <div className="calendar-header">
         <button className="app-button app-button-secondary calendar-nav-button" type="button"
         onClick={goToPreviousMonth}>
@@ -180,20 +190,27 @@ function Calendar() {
               date={selectedRatingDate}
               onClose={() => setRatingOpen(false)}
               onSubmit={async (score) => {
+                setRatingsSaving(true);
+                setRatingSaveError(null);
                 setRatings(prev => [
                   ...prev.filter((rating) => rating.date !== score.date),
                   score,
                 ]);
-                const response = await fetch("http://127.0.0.1:8000/ratings", {
+                try {
+                const response = await fetch(`${API_BASE_URL}/ratings`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify(score),
                 });
-
-                const data = await response.json();
-                console.log(data);
+                if (!response.ok) throw new Error("Rating could not be saved. Submit it again before predicting.");
+                setRatingsVersion(previous => previous + 1);
+                } catch (error) {
+                  setRatingSaveError(error instanceof Error ? error.message : "Unable to save rating. Try submitting it again.");
+                } finally {
+                  setRatingsSaving(false);
+                }
               }}
             />
           </Modal>

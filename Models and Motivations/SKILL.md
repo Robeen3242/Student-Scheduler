@@ -1,6 +1,6 @@
 ---
 name: student-scheduler-ml
-description: Guide implementation, review, training, evaluation, and deployment of the Student Scheduler's personalized next-day burnout and seven-day burnout-trajectory regression pipelines. Use for work on its ratings/schedule features, targets, Heap/Stack history experiments, model comparison, W&B tracking, inference, or leakage checks.
+description: Guide implementation, review, training, evaluation, and deployment of the Student Scheduler's personalized next-day burnout and seven-day burnout-trajectory regression pipelines. Use for work on its ratings/schedule features, targets, Heap/Stack history experiments, model comparison, local experiment records, inference, or leakage checks.
 ---
 
 # Student Scheduler ML
@@ -289,7 +289,7 @@ Use:
 
 Calculate metrics on raw predictions for honest model comparison. The UI may clamp the displayed burnout level to `[0, 10]`, but report clipping separately if clipped metrics are also shown.
 
-## W&B Logging
+## Local Experiment Records
 
 Log enough information to reproduce a run:
 
@@ -306,7 +306,7 @@ metrics
 random seed for stochastic estimators
 ```
 
-W&B is the comparison layer, not a replacement for calculating metrics in the Python pipeline.
+Save metrics to CSV and run configuration to JSON in a new local output directory. Calculate metrics in the Python pipeline; no remote tracking service is required.
 
 ## Deployment Contract
 
@@ -368,7 +368,7 @@ V1 is complete when it has:
 - one selected, saved model for seven-day slope;
 - fair chronological evaluation for both;
 - a documented Heap-versus-Stack decision;
-- reproducible W&B runs;
+- reproducible local experiment records;
 - backend inference for both saved pipelines;
 - a demo UI that displays tomorrow's level, slope, and derived direction;
 - deployment and documented small-data limitations.

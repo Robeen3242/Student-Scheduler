@@ -1,0 +1,66 @@
+{
+  "model_version": "lr-next-day-20260210-802a41a24a3d",
+  "checks": [
+    {
+      "check": "backend prediction unittest suite",
+      "command": ".venv/Scripts/python.exe -B -m unittest discover -s backend/tests -p test_prediction.py -v",
+      "result": "passed",
+      "tests": 15
+    },
+    {
+      "check": "existing data-processing suite including nine-batch read-only reconstruction",
+      "command": ".venv/Scripts/python.exe -B -m unittest discover -s \"Models and Motivations/Data Processing/tests\" -v",
+      "result": "passed",
+      "tests": 21
+    },
+    {
+      "check": "training/inference parity",
+      "result": "passed",
+      "rows": 373,
+      "features": 13,
+      "maximum_absolute_difference": 0.0,
+      "evidence": "feature_parity.json"
+    },
+    {
+      "check": "React tests, including actual loopback HTTP/saved-model response",
+      "result": "passed",
+      "tests": 8,
+      "evidence": "frontend_tests.json",
+      "command": "cd frontend; VITE_VERIFY_LIVE_API=true VITE_API_BASE_URL=http://127.0.0.1:8123 npm test (set environment variables using PowerShell syntax on Windows)"
+    },
+    {
+      "check": "production frontend build",
+      "command": "npm run build (frontend)",
+      "result": "passed"
+    },
+    {
+      "check": "lint affected integration files",
+      "result": "passed",
+      "command": "npx eslint src/components/BurnoutPrediction.tsx src/components/Calendar.tsx src/api/config.ts src/api/prediction.ts tests/BurnoutPrediction.test.tsx tests/PredictionLiveFlow.test.tsx vitest.config.ts (frontend)"
+    },
+    {
+      "check": "full frontend lint",
+      "command": "npm run lint (frontend)",
+      "result": "failed_existing_unrelated_issue",
+      "detail": "TaskForm.tsx:25 react-hooks/set-state-in-effect; file unchanged in this task"
+    },
+    {
+      "check": "interactive visual browser inspection",
+      "result": "pending",
+      "detail": "Browser helper failed to start: The system cannot find the path specified. (os error 3)"
+    },
+    {
+      "check": "protected artifact preservation",
+      "result": "passed",
+      "files": 100,
+      "evidence": "preservation.json"
+    },
+    {
+      "check": "new integration notebook",
+      "result": "read-only cells passed; JSON, code syntax and local links validated",
+      "detail": "Formal nbformat validation unavailable: ModuleNotFoundError: No module named nbformat. Saved cells remain unexecuted."
+    }
+  ],
+  "scope": "One unchanged Linear Regression fit; no tuning; no holdout predictions/scoring. Synthetic fixture writes limited to isolated temporary server.",
+  "additional_limitations": "npm install reported 20 dependency audit findings; no broad dependency remediation performed. TestClient emitted a non-failing httpx deprecation warning."
+}

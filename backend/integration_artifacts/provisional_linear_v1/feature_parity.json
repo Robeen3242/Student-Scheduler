@@ -1,0 +1,11 @@
+{
+  "model_version": "lr-next-day-20260210-802a41a24a3d",
+  "training_rows_checked": 373,
+  "features_per_row": 13,
+  "maximum_absolute_difference": 0.0,
+  "training_frame_sha256_reproduced": true,
+  "no_future_targets_needed_for_inference": true,
+  "training_target_cutoff": "2026-02-10",
+  "holdout_predictions_or_metrics": false,
+  "models_fitted_in_check": 0
+}

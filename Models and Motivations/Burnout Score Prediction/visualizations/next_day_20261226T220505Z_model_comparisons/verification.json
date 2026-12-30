@@ -1,0 +1,22 @@
+{
+  "created_at_utc": "2026-12-29T05:24:03.840147+00:00",
+  "source_run": "Models and Motivations/Burnout Score Prediction/local_results/next_day_20261226T220505Z",
+  "input_hashes": {
+    "metrics.csv": "843f9e3b85490ed66a775ade5e8f35268092e2c3ad6bff4276246fb518d1c482",
+    "run_config.json": "88ce72b7a3147cc796bfa95089d3bb691a189c7049ebc128b08a19be7836c694",
+    "validation_predictions.csv": "ecf98a4fe747245efa1d4dd000838a80f5d739d7ebee038460b5fe3c0d53c274"
+  },
+  "validation_records_checked": 36,
+  "duplicate_evaluations_verified": [
+    "Heap 2",
+    "Stack 1"
+  ],
+  "undefined_zero_reference_formula_checked": true,
+  "models_retrained": false,
+  "model_colors": {
+    "linear_regression": "#0072B2",
+    "random_forest": "#E69F00",
+    "xgboost": "#009E73",
+    "persistence": "#666666"
+  }
+}

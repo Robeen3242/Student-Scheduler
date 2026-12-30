@@ -1,0 +1,64 @@
+﻿import contextlib
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+root = Path.cwd()
+nb_dir = root/'Models and Motivations'/'Burnout Score Prediction'
+data_dir = root/'Models and Motivations'/'Data Processing'/'Data'
+report = json.loads((data_dir/'feature_missingness_audit.json').read_text(encoding='utf-8'))
+assert report['applied'] and report['total_filled_cells_vs_initial_baseline'] == 162
+import pandas as pd
+import numpy as np
+for entry in report['batches']:
+    old = nb_dir/'baseline_initial_inputs'/'Batches'/entry['file']
+    new = data_dir/'Batches'/entry['file']
+    assert hashlib.sha256(old.read_bytes()).hexdigest() == entry['baseline_sha256']
+    assert hashlib.sha256(new.read_bytes()).hexdigest() == entry['corrected_sha256']
+    before = pd.read_csv(old)
+    after = pd.read_csv(new)
+    assert list(before.columns) == list(after.columns) and len(before) == len(after)
+    assert before.date.equals(after.date)
+    assert before.burnout.equals(after.burnout)
+    assert np.isfinite(after[report['features']]).all().all()
+    for column in report['features']:
+        mask = before[column].isna()
+        assert np.allclose(before.loc[~mask, column], after.loc[~mask, column], rtol=1e-12, atol=1e-12)
+        assert (after.loc[mask, column] == 0).all()
+# Confirm unrelated notebook content survived the documentation append.
+for stem in ['01_Burnout_Feature_Design', '03_Data_Pipeline_Design']:
+    path = nb_dir/f'{stem}.ipynb'
+    relative = path.relative_to(root).as_posix()
+    old = json.loads(subprocess.check_output(['git','show',f'HEAD:{relative}']))
+    new = json.loads(path.read_text(encoding='utf-8'))
+    assert len(new['cells']) == len(old['cells']) + 1
+    for left, right in zip(old['cells'], new['cells']):
+        assert ''.join(left['source']) == ''.join(right['source'])
+        assert {k:v for k,v in left.items() if k!='source'} == {k:v for k,v in right.items() if k!='source'}
+    assert old['metadata'] == new['metadata']
+    path.write_text(json.dumps(new, indent=1, ensure_ascii=False)+'\n', encoding='utf-8')
+# Refresh only reporting/audit outputs; RUN_TRAINING stays False.
+path = nb_dir/'04_Testing_and_Validation.ipynb'
+nb = json.loads(path.read_text(encoding='utf-8'))
+namespace = {'__name__':'__main__'}
+count = 0
+for cell in nb['cells']:
+    if cell['cell_type'] != 'code':
+        continue
+    count += 1
+    code = ''.join(cell['source'])
+    assert 'RUN_TRAINING = True' not in code
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(buffer):
+        exec(compile(code, str(path), 'exec'), namespace)
+    cell['execution_count'] = count
+    cell['outputs'] = [{'output_type':'stream','name':'stdout','text':buffer.getvalue().splitlines(keepends=True)}]
+assert count == 4 and namespace['RUN_TRAINING'] is False
+assert namespace['BATCHES_DIR'] == nb_dir/'baseline_initial_inputs'/'Batches'
+path.write_text(json.dumps(nb, indent=1, ensure_ascii=False)+'\n', encoding='utf-8')
+print('Verified all 23 corrected features in all 9 saved CSVs: 162 fills, no other numeric changes, labels/dates unchanged.')
+print('Original design-notebook cells preserved; 4 baseline reporting cells refreshed using the original snapshot. No training or test scoring.')
+Path(__file__).unlink()

@@ -1,13 +1,13 @@
 import pandas as pd
 from pathlib import Path
+import sys
 
 
-BATCHES_DIR = (
-    Path(__file__).resolve().parents[2]
-    / "Data Processing"
-    / "Data"
-    / "Batches"
-)
+DATA_PROCESSING_DIR = Path(__file__).resolve().parents[2] / "Data Processing"
+if str(DATA_PROCESSING_DIR) not in sys.path:
+    sys.path.insert(0, str(DATA_PROCESSING_DIR))
+from data_processing.paths import BATCHES_DIR, RAW_RATINGS_DIR, RAW_TASKS_DIR, SOURCE_DIR
+from data_processing.paths import NEXT_DAY_BATCHES_DIR
 
 FUTURE_TARGET_COLUMNS = {
     "target_burnout_tomorrow",
@@ -59,6 +59,36 @@ def get_batches(batch_type):
         )
 
     return load_batches(f"{batch_type}_batch")
+
+
+def get_next_day_batches(batch_type):
+    """Read the separate, provenance-preserving next-day dataset."""
+    if batch_type not in ['heap', 'stack']:
+        raise ValueError("batch_type must be heap or stack")
+    paths = sorted(NEXT_DAY_BATCHES_DIR.glob(f'{batch_type}_batch_*.csv'), key=batch_sort_key)
+    if not paths:
+        raise FileNotFoundError('Generate next-day data with generate_batches.py --task next-day first')
+    return [pd.read_csv(path, parse_dates=['date', 'target_burnout_tomorrow_date']) for path in paths]
+
+
+def split_next_day_batch(batch, train_percentage=70, validation_percentage=15, testing_percentage=15):
+    """Use existing percentages, purging labels that reach the next split's as-of dates."""
+    from data_processing.next_day import TARGET, TARGET_DATE
+    eligible = batch.dropna(subset=[TARGET]).copy()
+    # Restrict callers to generator-approved examples; CSV strings must not use bool('False').
+    for flag, expected in [('example_eligible', True), ('target_recorded', True),
+                           ('target_inserted', False), ('target_imputed', False)]:
+        if flag not in eligible:
+            raise ValueError(f'Missing next-day provenance: {flag}')
+        values = eligible[flag].astype(str).str.lower()
+        eligible = eligible.loc[values.eq(str(expected).lower())]
+    splits = list(split_batch_by_date(eligible, train_percentage, validation_percentage, testing_percentage))
+    for i in [0, 1]:
+        later = [frame for frame in splits[i+1:] if not frame.empty]
+        if later:
+            boundary = min(frame.date.min() for frame in later)
+            splits[i] = splits[i].loc[pd.to_datetime(splits[i][TARGET_DATE]) < boundary]
+    return tuple(splits)
 
 
 def split_batch_by_date(data, train_percentage, validation_percentage, testing_percentage):
@@ -121,7 +151,8 @@ def prepare_batch(
     """
     targeted_batch = batch.dropna(subset=[target_column])
 
-    train_data, validation_data, testing_data = split_batch_by_date(
+    splitter = split_next_day_batch if target_column == 'target_burnout_tomorrow' else split_batch_by_date
+    train_data, validation_data, testing_data = splitter(
         targeted_batch,
         train_percentage,
         validation_percentage,
@@ -151,6 +182,11 @@ def get_xy(batch, target_column="burnout"):
     Returns:
         tuple[pd.DataFrame, pd.Series]: Feature dataframe and target series.
     """
+    if target_column == 'target_burnout_tomorrow':
+        from data_processing.next_day import FEATURE_COLUMNS
+        # Explicit allowlist prevents target/provenance flags, source identity,
+        # target dates and future-known eligibility information leaking into X.
+        return batch[FEATURE_COLUMNS].copy(), pd.to_numeric(batch[target_column], errors='coerce')
     future_target_columns = FUTURE_TARGET_COLUMNS.intersection(batch.columns)
     target_date_metadata_columns = {
         column

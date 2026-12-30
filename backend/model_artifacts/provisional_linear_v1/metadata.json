@@ -1,0 +1,100 @@
+{
+  "model_version": "lr-next-day-20260210-802a41a24a3d",
+  "experimental": true,
+  "created_at_utc": "2026-12-29T07:46:08.063114+00:00",
+  "target": "target_burnout_tomorrow",
+  "target_horizon_days": 1,
+  "feature_schema": [
+    "stress_wma_3",
+    "stress_wma_7",
+    "energy_wma_3",
+    "energy_wma_7",
+    "mood_wma_3",
+    "mood_wma_7",
+    "burnout_wma_3",
+    "burnout_wma_7",
+    "sleep_wma_3",
+    "sleep_wma_7",
+    "time_spent_wma_3",
+    "time_spent_wma_7",
+    "burnout"
+  ],
+  "feature_code_sha256": {
+    "next_day.py": "3e50092a9c3ca36c3c47546d5619929be44eaa2739ea5ce05de6f2b4adadfe96",
+    "features.py": "1b46e0beac6ecb83fa61fda0a4a29f64284cc59d51396db4dd7dda1a046c09c2"
+  },
+  "training_target_cutoff": "2026-02-10",
+  "reserved_holdout_as_of_start": "2026-02-11",
+  "training_as_of_start": "2023-09-05",
+  "training_as_of_end": "2026-02-09",
+  "training_target_end": "2026-02-10",
+  "training_samples": 373,
+  "history_policy": "all available semesters before fixed cutoff; no gap rows",
+  "training_frame_sha256": "18542010a2065905ace97be0e5ef634fcfa11eb402141cbff15fac0324333428",
+  "source_files": [
+    {
+      "file": "fall_2023_ratings.csv",
+      "sha256": "d86f6f4f3511a2436107be1c5093576cadb5a9ff78f38d89de39806ef0833c76",
+      "raw_rows_available_before_cutoff": 108
+    },
+    {
+      "file": "fall_2024_ratings.csv",
+      "sha256": "ef62dc6bd678452a7312f19121e4420ad0e63d4ac1ee760286293db3dd6b00ce",
+      "raw_rows_available_before_cutoff": 108
+    },
+    {
+      "file": "winter_2024_ratings.csv",
+      "sha256": "159054a2a1d85f419a138fcc48da48d4540021df697403629dcf5ec026002f72",
+      "raw_rows_available_before_cutoff": 106
+    },
+    {
+      "file": "winter_2025_ratings.csv",
+      "sha256": "e668d2ecc908e6ec0ca2edac975d7b4afb30f7bfcfb052c77ef640dd1a5d6c92",
+      "raw_rows_available_before_cutoff": 110
+    },
+    {
+      "file": "winter_2026_ratings.csv",
+      "sha256": "70f90718ff943e3bd2f22daf7f8b9d1d35e933c497c04e33ef4b5ad53404a38f",
+      "raw_rows_available_before_cutoff": 37
+    }
+  ],
+  "parameters": {
+    "memory": null,
+    "steps": [
+      [
+        "scaler",
+        "StandardScaler()"
+      ],
+      [
+        "regressor",
+        "LinearRegression()"
+      ]
+    ],
+    "transform_input": null,
+    "verbose": false,
+    "scaler": "StandardScaler()",
+    "regressor": "LinearRegression()",
+    "scaler__copy": true,
+    "scaler__with_mean": true,
+    "scaler__with_std": true,
+    "regressor__copy_X": true,
+    "regressor__fit_intercept": true,
+    "regressor__n_jobs": null,
+    "regressor__positive": false,
+    "regressor__tol": 1e-06
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.0",
+    "joblib": "1.5.3"
+  },
+  "code_revision": "c06256a95fdd856ab2f3fae8b79b8860b0c0b58c",
+  "working_tree_status": "M .gitignore\n D \"Models and Motivations/Burnout Score Prediction/01_Burnout_Feature_Design.ipynb\"\n D \"Models and Motivations/Burnout Score Prediction/02_Model_Selection.ipynb\"\n D \"Models and Motivations/Burnout Score Prediction/03_Data_Pipeline_Design.ipynb\"\n M \"Models and Motivations/Burnout Score Prediction/Models/preprocessing.py\"\n M \"Models and Motivations/Burnout Score Prediction/Models/train.py\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_1.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_2.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_3.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_4.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/heap_batch_5.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/stack_batch_1.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/stack_batch_2.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/stack_batch_3.csv\"\n D \"Models and Motivations/Data Processing/Data/Batches/stack_batch_4.csv\"\n D \"Models and Motivations/Data Processing/Data/Data_FeaTuring.py\"\n D \"Models and Motivations/Data Processing/Data/META_Data_Cleaning.py\"\n D \"Models and Motivations/Data Processing/Data/Semester_HeapAndStack.py\"\n D \"Models and Motivations/Data Processing/Data/__pycache__/Data_FeaTuring.cpython-311.pyc\"\n D \"Models and Motivations/Data Processing/Data/__pycache__/META_Data_Cleaning.cpython-311.pyc\"\n D \"Models and Motivations/Data Processing/Data/__pycache__/Semester_HeapAndStack.cpython-311.pyc\"\n D \"Models and Motivations/Data Processing/Data/fall_2023_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/fall_2023_tasks.csv\"\n D \"Models and Motivations/Data Processing/Data/fall_2024_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/fall_2024_tasks.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2024_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2024_tasks.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2025_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2025_tasks.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2026_ratings.csv\"\n D \"Models and Motivations/Data Processing/Data/winter_2026_tasks.csv\"\n M \"Models and Motivations/SKILL.md\"\n M README.md\n M backend/main.py\n M backend/requirements.txt\n?? Legacy/\n?? \"Models and Motivations/Burnout Score Prediction/00_Scheduler_ML_Overview.ipynb\"\n?? \"Models and Motivations/Burnout Score Prediction/04_Testing_and_Validation.ipynb\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/compare_next_day.py\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/fit_provisional.py\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/next_day_training.py\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/report_baseline.py\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/report_next_day.py\"\n?? \"Models and Motivations/Burnout Score Prediction/Models/requirements.txt\"\n?? \"Models and Motivations/Burnout Score Prediction/baseline_initial_attempt.txt\"\n?? \"Models and Motivations/Burnout Score Prediction/baseline_initial_inputs/\"\n?? \"Models and Motivations/Burnout Score Prediction/baseline_initial_results.json\"\n?? \"Models and Motivations/Burnout Score Prediction/local_results/\"\n?? \"Models and Motivations/Burnout Score Prediction/visualizations/\"\n?? \"Models and Motivations/Data Processing/NEXT_DAY.md\"\n?? \"Models and Motivations/Data Processing/README.md\"\n?? \"Models and Motivations/Data Processing/audit_features.py\"\n?? \"Models and Motivations/Data Processing/data/processed/\"\n?? \"Models and Motivations/Data Processing/data/raw/\"\n?? \"Models and Motivations/Data Processing/data_processing/\"\n?? \"Models and Motivations/Data Processing/generate_batches.py\"\n?? \"Models and Motivations/Data Processing/reports/\"\n?? \"Models and Motivations/Data Processing/tests/\"\n?? backend/__init__.py\n?? backend/prediction.py\n?? backend/requirements-dev.txt\n?? references/",
+  "display_policy": "Raw prediction returned unchanged; display clips to [0,10] then Python round(value,1).",
+  "missing_policy": "Shared semester-local causal input fill, partial windows, no zero/default fill; no target required for inference.",
+  "holdout_limit": "This fit excludes reserved dates. Earlier overlapping batch evaluations prevent a retroactive globally untouched holdout claim.",
+  "provenance_limit": "Recorded ratings have unknown real/synthetic origin; not a generalized or clinical model.",
+  "tuning_performed": false,
+  "holdout_predictions_or_metrics": false
+}

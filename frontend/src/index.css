@@ -877,3 +877,21 @@ code {
     width: 100%;
   }
 }
+
+.burnout-prediction {
+  margin: 16px 0 24px;
+  padding: 20px;
+  border: 1px solid var(--accent-border, #7872bc);
+  border-radius: 12px;
+  background: var(--panel-bg, #192332);
+}
+.prediction-experimental { color: #eec45d; font-weight: 600; }
+.prediction-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.prediction-controls input { color-scheme: dark; padding: 8px; border-radius: 6px; }
+.prediction-result { margin-top: 14px; }
+.prediction-detail { font-size: 0.85rem; opacity: 0.8; overflow-wrap: anywhere; }
+.burnout-prediction button:disabled { opacity: 0.6; cursor: wait; }
+@media (max-width: 620px) {
+  .prediction-controls { align-items: stretch; flex-direction: column; }
+  .prediction-controls .app-button { width: 100%; }
+}

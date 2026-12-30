@@ -96,26 +96,78 @@ Daily metrics are collected for:
 
 # Machine Learning Pipeline
 
+Calendar now includes an **experimental “Predict tomorrow’s burnout”** action backed
+by the saved provisional Linear Regression pipeline. See the
+[integration guide](backend/INTEGRATION.md) for startup commands and
+[05_Model_Integration.ipynb](Models%20and%20Motivations/Burnout%20Score%20Prediction/05_Model_Integration.ipynb)
+for the concrete engineering decisions and verification evidence.
+
+The active generator and trainer default to **next-calendar-day burnout**
+(`--task next-day`). Targets come from original unfilled semester ratings;
+missing, imputed and inserted next-day labels are excluded. Historical inputs
+use causal semester-local filling without artificial between-semester zeros.
+Recorded values remain distinct from verified real observations. See the
+[next-day data contract](Models%20and%20Motivations/Data%20Processing/NEXT_DAY.md).
+
+Prepare the new dataset before training:
+
+```powershell
+.\.venv\Scripts\python.exe -B "Models and Motivations/Data Processing/generate_batches.py" --task next-day
+```
+
+New data is saved under `Models and Motivations/Data Processing/data/processed/next_day`.
+Historical same-day generation/training require `--task legacy`. The saved scores
+described below are historical same-day results, not evaluations of the new target.
+
 The ML work lives under `Models and Motivations/Burnout Score Prediction/Models`.
 
 - `models.py` defines the current candidate models through `get_models()`: linear regression, random forest, and XGBoost.
 - `preprocessing.py` loads saved Heap and Stack batches, performs chronological train/validation/test splitting, prepares `X`/`y`, and includes missing-value inspection.
 - `evaluate.py` contains regression metrics: MAE, RMSE, and R-squared.
-- `train.py` runs the baseline training loop, prediction, result collection, and result printing.
+- `train.py` runs the baseline training loop, prediction, result collection, result printing, and local CSV/JSON evidence export.
+
+Data-processing code, raw inputs, generated batches and audit reports are organized separately; see the [data-processing guide](Models%20and%20Motivations/Data%20Processing/README.md).
 
 Saved batches are loaded from:
 
 ```text
-Models and Motivations/Data Processing/Data/Batches
+Models and Motivations/Data Processing/data/processed/batches
 ```
 
-The current baseline preserves the existing split defaults:
+The historical baseline uses the split defaults:
 
 ```text
 70% train / 15% validation / 15% test
 ```
 
-The training script currently reports training and validation metrics only. Test-set evaluation, W&B logging, hyperparameter tuning, and final model saving are intentionally left for later steps.
+The training script reports training and validation metrics only. Test-set evaluation, hyperparameter tuning, and final model saving are intentionally left for later steps.
+
+## Historical Local Baseline Evaluation
+
+From the repository root, using the existing project environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r "Models and Motivations/Burnout Score Prediction/Models/requirements.txt"
+.\.venv\Scripts\python.exe -B "Models and Motivations/Burnout Score Prediction/Models/train.py" --task legacy --output-dir "Models and Motivations/Burnout Score Prediction/local_results/baseline_new_run"
+```
+
+Choose a new output directory for every execution; existing evidence is never overwritten.
+The trainer saves `metrics.csv`, `run_config.json`, `validation_predictions.csv`,
+`split_audit.csv`, and `cross_batch_overlaps.csv`. Configuration records effective
+model parameters, seeds, ordered feature names, chronological split dates and counts,
+package versions, Git revision/working-tree status, and source/input hashes.
+No account or remote experiment service is required.
+
+This first baseline uses same-row `burnout`, a zero-day horizon, the existing
+70/15/15 splits, and no purge. Burnout moving averages include the same-day label;
+filled labels and synthetic inter-semester rows also affect scores. The prior-day
+processed-label persistence comparison is a diagnostic on identical validation rows,
+not evidence of observed next-day forecasting. Test values are not predicted or scored.
+
+The saved local experiment in
+[04_Testing_and_Validation.ipynb](Models%20and%20Motivations/Burnout%20Score%20Prediction/04_Testing_and_Validation.ipynb)
+reports per-batch results and plots. Earlier notebook findings and artifacts remain
+historical evidence; their old tracking/reproduction commands are superseded.
 
 ## Target and Leakage Rules
 
